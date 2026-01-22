@@ -1,0 +1,25 @@
+/* src/App.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset Margin Browser */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Mencegah scroll horizontal */
+  background-color: #F9F7F5;
+}
+
+/* Custom Scrollbar (Opsional, agar lebih rapi) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+}
+::-webkit-scrollbar-thumb {
+  background: #003286; 
+  border-radius: 4px;
+}

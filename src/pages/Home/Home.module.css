@@ -1,0 +1,22 @@
+/* Home.module.css */
+
+/* ===== Home Only: Book Carousel ===== */
+@keyframes homeBookScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.33%);
+  }
+}
+
+/* Track animasi */
+.bookTrack {
+  animation: homeBookScroll 30s linear infinite;
+  will-change: transform;
+}
+
+/* Pause saat hover */
+.paused {
+  animation-play-state: paused;
+}

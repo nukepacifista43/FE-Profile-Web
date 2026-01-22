@@ -1,0 +1,1323 @@
+/* ===========================
+   Kegiatan DPR - Scoped Styles
+   Aman untuk halaman lain
+=========================== */
+
+.page {
+  background: #f9f7f5;
+  min-height: 100vh;
+}
+
+/* =========================================
+   HERO (pakai pola svgWrapper seperti Aspirasi)
+========================================= */
+.hero {
+  position: relative;
+  padding-top: 74px; /* aman untuk navbar fixed */
+  overflow: hidden;
+  background: linear-gradient(180deg, #e6e8e2 0%, #eaf4ff 100%);
+  height: 78vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.svgWrapper {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: 100%;
+  height: 520px;
+  z-index: 0;
+  pointer-events: none;
+  transform: rotate(180deg);
+  opacity: 0.85;
+  filter: drop-shadow(0 14px 40px rgba(0, 0, 0, 0.14));
+}
+
+.heroInner {
+  position: relative;
+  z-index: 99;
+  max-width: 1200px;
+  margin-top: 100px;
+  text-align: center;
+  width: 100%;
+}
+
+.heroBadge {
+  display: inline-block;
+  padding: 8px 22px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #0a3a8a;
+  border-radius: 30px;
+  color: #0a3a8a;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  margin-bottom: 22px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(10, 58, 138, 0.16);
+}
+
+.heroTitle {
+  font-family: "Lexend", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-size: 58px;
+  line-height: 1.15;
+  color: #0a3a8a;
+  margin: 0 0 14px;
+  text-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+.heroTitle span {
+  color: #2f7fbe;
+  position: relative;
+  display: inline-block;
+}
+
+.heroTitle span::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #f3c623, transparent);
+  border-radius: 2px;
+  opacity: 0.9;
+}
+
+.heroSubtitle {
+  max-width: 900px;
+  margin: 0 auto 26px;
+  font-family: "lexend", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(21, 36, 58, 0.78);
+  font-weight: 600;
+}
+
+.heroQuick {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(10, 58, 138, 0.12);
+  box-shadow: 0 18px 55px rgba(10, 58, 138, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.heroQuickItem {
+  text-align: left;
+}
+
+.heroQuickLabel {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: rgba(10, 58, 138, 0.64);
+  margin-bottom: 6px;
+}
+
+.heroQuickValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 900;
+  font-size: 18px;
+  color: #0a3a8a;
+}
+
+.heroQuickDivider {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(180deg, transparent, rgba(10, 58, 138, 0.18), transparent);
+}
+
+.heroQuickCta {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0a3a8a, #2f7fbe);
+  color: white;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  box-shadow: 0 14px 28px rgba(10, 58, 138, 0.22);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.heroQuickCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(10, 58, 138, 0.28);
+}
+
+.heroGlow {
+  position: absolute;
+  inset: auto -30% -40% -30%;
+  height: 520px;
+  z-index: 1;
+  background: radial-gradient(closest-side, rgba(47, 127, 190, 0.14), transparent 70%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* =========================================
+   MAIN
+========================================= */
+.main {
+  background: #f4f6fb;
+  padding: 36px 0 80px;
+}
+
+.section,
+.sectionNews {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding-top: 10px;
+}
+
+.sectionNews {
+  padding-top: 34px;
+}
+
+.sectionHead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  margin: 22px 0 18px;
+  align-items: start;
+}
+
+.sectionHeadText {
+  display: grid;
+  gap: 6px;
+}
+
+.sectionHint {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 13px;
+  color: rgba(21, 36, 58, 0.66);
+  font-weight: 600;
+}
+
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 23px;
+  margin-top: 12px;
+}
+
+.flagBlue,
+.flagGold,
+.flagGray {
+  display: inline-block;
+  height: 23px;
+  border-radius: 4px;
+}
+
+.flagBlue {
+  width: 54px;
+  background: #003286;
+}
+.flagGold {
+  width: 33px;
+  background: #f2b705;
+}
+.flagGray {
+  width: 18px;
+  background: #d9d9d9;
+}
+
+.sectionTitle {
+  font-family: "Lexend", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 600;
+  font-size: 46px;
+  line-height: 1.2;
+  color: #003286;
+  margin: 0;
+}
+
+.sectionTitleAlt {
+  font-family: "Lexend", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 600;
+  font-size: 46px;
+  line-height: 1.2;
+  color: #1c4994;
+  margin: 0;
+}
+
+/* =========================================
+   GRID (Agenda)
+========================================= */
+.agendaGrid {
+  display: grid;
+  grid-template-columns: 538px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.leftCol {
+  display: grid;
+  gap: 18px;
+}
+
+.rightCol {
+  display: grid;
+  gap: 10px;
+}
+
+.cardLift {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
+  padding: 18px;
+  border: 1px solid rgba(0, 50, 134, 0.08);
+}
+
+/* =========================================
+   Donut (interaktif)
+========================================= */
+:root {
+  --seg1: #003286;
+  --seg2: #1970b8;
+  --seg3: #f2b705;
+  --seg4: #f28f16;
+  --seg5: #d7263d;
+  --seg6: #2f9e44;
+}
+
+.donutWrap {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.donutStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+}
+
+.donut {
+  width: 152px;
+  height: 152px;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.08));
+}
+
+.donutTrack {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.08);
+  stroke-width: 14;
+}
+
+.donutHole {
+  fill: #ffffff;
+}
+
+.donutSeg {
+  cursor: pointer;
+  transition: transform 220ms ease, opacity 220ms ease, filter 220ms ease;
+  transform-origin: 76px 76px;
+  opacity: 0.92;
+}
+.donutSeg:hover {
+  transform: scale(1.02);
+  opacity: 1;
+  filter: brightness(1.03);
+}
+.donutSegActive {
+  opacity: 1;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.16));
+}
+
+.donutCenter {
+  position: absolute;
+  inset: auto;
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  width: 132px;
+  pointer-events: none;
+}
+
+.donutCenterTitle {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(21, 36, 58, 0.62);
+}
+
+.donutCenterValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 900;
+  font-size: 26px;
+  color: #003286;
+  text-shadow: 0 10px 18px rgba(0, 50, 134, 0.12);
+}
+
+.donutCenterHint {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  color: rgba(21, 36, 58, 0.62);
+  font-weight: 700;
+}
+
+.legend {
+  display: grid;
+  gap: 10px;
+}
+
+.legendRow {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  background: rgba(10, 58, 138, 0.03);
+  border: 1px solid rgba(10, 58, 138, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.legendRow:hover {
+  transform: translateY(-1px);
+  background: rgba(10, 58, 138, 0.06);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.07);
+}
+
+.legendRowActive {
+  background: rgba(242, 183, 5, 0.14);
+  border-color: rgba(242, 183, 5, 0.35);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.legendLabel {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 13px;
+  color: rgba(21, 36, 58, 0.92);
+  font-weight: 800;
+}
+
+.legendValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 900;
+  color: rgba(21, 36, 58, 0.72);
+}
+
+/* =========================================
+   Calendar (terhubung event)
+========================================= */
+.calendarCard {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.07);
+  padding: 16px;
+}
+
+.calendarTop {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.calBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.calBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+
+.calSelects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.select {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  padding: 0 10px;
+  background: #fff;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.calDow {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  color: rgba(21, 36, 58, 0.58);
+  text-align: center;
+  padding: 4px 0;
+  font-weight: 700;
+}
+
+.dayBtn {
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, border 140ms ease, box-shadow 140ms ease;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.dayNum {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.inMonth {
+  color: rgba(21, 36, 58, 0.92);
+}
+.outMonth {
+  color: rgba(21, 36, 58, 0.28);
+  cursor: default;
+}
+
+.dayBtn:hover.inMonth {
+  background: rgba(10, 58, 138, 0.06);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.06);
+}
+
+.dayHasEvents {
+  border-color: rgba(242, 183, 5, 0.28);
+  background: rgba(242, 183, 5, 0.06);
+}
+
+.dayDot {
+  position: absolute;
+  bottom: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f2b705;
+  box-shadow: 0 8px 16px rgba(242, 183, 5, 0.32);
+}
+
+.dayActive {
+  background: #0a3a8a !important;
+  color: #f5f5f5 !important;
+  border-color: rgba(10, 58, 138, 0.45);
+}
+
+.dayActive .dayDot {
+  background: #ffffff;
+  box-shadow: 0 8px 16px rgba(255, 255, 255, 0.22);
+}
+
+.calendarHint {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.hintLeft {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hintLabel {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  color: rgba(21, 36, 58, 0.58);
+  font-weight: 700;
+}
+
+.hintValue {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  color: #003286;
+}
+
+.hintChip {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(10, 58, 138, 0.06);
+  color: rgba(10, 58, 138, 0.9);
+  border: 1px solid rgba(10, 58, 138, 0.12);
+}
+
+/* Agenda list per selected day */
+.dayAgenda {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.12);
+}
+
+.dayAgendaHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.dayAgendaTitle {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  color: rgba(21, 36, 58, 0.92);
+}
+
+.clearFilter {
+  border: none;
+  cursor: pointer;
+  background: rgba(242, 183, 5, 0.18);
+  color: rgba(21, 36, 58, 0.92);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+  transition: transform 160ms ease;
+}
+.clearFilter:hover {
+  transform: translateY(-1px);
+}
+
+.dayAgendaList {
+  display: grid;
+  gap: 10px;
+}
+
+.dayAgendaItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(10, 58, 138, 0.10);
+  background: rgba(10, 58, 138, 0.03);
+  border-radius: 14px;
+  padding: 12px 12px;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.dayAgendaItem:hover {
+  transform: translateY(-1px);
+  background: rgba(10, 58, 138, 0.05);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.07);
+}
+
+.dayAgendaType {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(10, 58, 138, 0.92);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(10, 58, 138, 0.10);
+  white-space: nowrap;
+}
+
+.dayAgendaText {
+  display: grid;
+  gap: 4px;
+}
+
+.dayAgendaTtl {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  color: rgba(21, 36, 58, 0.92);
+}
+
+.dayAgendaLoc {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(21, 36, 58, 0.62);
+}
+
+.dayAgendaCta {
+  font-weight: 900;
+  color: rgba(242, 183, 5, 0.95);
+}
+
+.dayAgendaEmpty {
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(0, 0, 0, 0.16);
+  color: rgba(21, 36, 58, 0.62);
+  font-weight: 700;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* =========================================
+   Agenda List (kanan)
+========================================= */
+.agendaList {
+  display: grid;
+  gap: 18px;
+}
+
+.agendaItem {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 50, 134, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.agendaItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
+}
+
+.agendaMeta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.clock {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.updated {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  color: rgba(21, 36, 58, 0.55);
+  font-weight: 800;
+}
+
+.agendaTitle {
+  font-family: "Roboto", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: rgba(21, 36, 58, 0.95);
+  margin: 0 0 12px;
+}
+
+.docLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f2b705;
+  font-family: "Roboto", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 0.15px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.dlIcon {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 2px solid #f2b705;
+  line-height: 1;
+}
+
+.moreWrap {
+  display: grid;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.moreHint {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(21, 36, 58, 0.62);
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.moreReset {
+  border: none;
+  background: transparent;
+  color: #003286;
+  font-weight: 900;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 6px;
+}
+
+/* =========================================
+   Tabs
+========================================= */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 14px 0 18px;
+}
+
+.tabBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 26px;
+  line-height: 1.2;
+  color: rgba(21, 36, 58, 0.45);
+  transition: color 160ms ease, transform 160ms ease;
+  font-weight: 900;
+}
+.tabBtn:hover {
+  transform: translateY(-1px);
+  color: #1c4994;
+}
+.tabActive {
+  color: #f2b705;
+}
+
+/* =========================================
+   News (rolldown + scroll)
+========================================= */
+.newsScroller {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.newsList {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  max-height: 680px;
+  overflow: auto;
+}
+
+.newsList::-webkit-scrollbar {
+  width: 10px;
+}
+.newsList::-webkit-scrollbar-thumb {
+  background: rgba(10, 58, 138, 0.16);
+  border-radius: 999px;
+}
+.newsList::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.newsCard {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.10));
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.newsCard:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.14));
+}
+
+.newsToggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  min-height: 160px;
+  text-align: left;
+}
+
+.newsLeft {
+  position: relative;
+}
+
+.newsImage {
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  background-size: cover;
+  background-position: center;
+}
+
+.newsBody {
+  padding: 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.newsTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.newsTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(10, 58, 138, 0.06);
+  border: 1px solid rgba(10, 58, 138, 0.12);
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  color: rgba(10, 58, 138, 0.92);
+  font-weight: 900;
+}
+
+.newsDate {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  color: rgba(21, 36, 58, 0.62);
+  font-weight: 800;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.calIcon {
+  font-size: 14px;
+}
+
+.newsTitle {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 900;
+  color: rgba(21, 36, 58, 0.95);
+}
+
+.newsHintRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.10);
+}
+
+.newsHint {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(21, 36, 58, 0.58);
+}
+
+.newsChevron {
+  font-size: 16px;
+  color: rgba(10, 58, 138, 0.75);
+  font-weight: 900;
+}
+
+.newsRoll {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 320ms ease;
+}
+
+.newsOpen .newsRoll {
+  max-height: 260px;
+}
+
+.newsRollInner {
+  padding: 0 18px 16px 18px;
+}
+
+.newsExcerpt {
+  margin: 10px 0 14px;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(21, 36, 58, 0.72);
+  font-weight: 600;
+}
+
+.newsActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.newsBtn,
+.newsBtnGhost {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 900;
+  border: none;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.newsBtn {
+  background: linear-gradient(135deg, #0a3a8a, #2f7fbe);
+  color: white;
+  box-shadow: 0 14px 26px rgba(10, 58, 138, 0.22);
+}
+.newsBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px rgba(10, 58, 138, 0.26);
+}
+
+.newsBtnGhost {
+  background: rgba(10, 58, 138, 0.06);
+  color: rgba(10, 58, 138, 0.92);
+  border: 1px solid rgba(10, 58, 138, 0.12);
+}
+.newsBtnGhost:hover {
+  transform: translateY(-1px);
+}
+
+.newsFooterBar {
+  display: flex;
+  justify-content: center;
+  padding: 14px 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.loadMoreBtn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: rgba(242, 183, 5, 0.18);
+  color: rgba(21, 36, 58, 0.92);
+  font-weight: 900;
+  transition: transform 160ms ease;
+}
+.loadMoreBtn:hover {
+  transform: translateY(-1px);
+}
+
+.newsEnd {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(21, 36, 58, 0.55);
+}
+
+/* =========================================
+   Modal Dokumen
+========================================= */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+}
+
+.modalBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 12, 28, 0.64);
+  border: none;
+  cursor: pointer;
+}
+
+.modalCard {
+  position: relative;
+  width: min(860px, calc(100% - 28px));
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  animation: popIn 180ms ease-out;
+}
+
+@keyframes popIn {
+  from {
+    transform: translateY(14px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.modalHead {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.modalTitleWrap {
+  display: grid;
+  gap: 6px;
+}
+
+.modalBadge {
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(242, 183, 5, 0.18);
+  color: rgba(21, 36, 58, 0.92);
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.modalTitle {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: rgba(21, 36, 58, 0.95);
+  line-height: 1.35;
+}
+
+.modalMeta {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(21, 36, 58, 0.62);
+}
+
+.modalClose {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 900;
+  transition: transform 160ms ease;
+}
+.modalClose:hover {
+  transform: translateY(-1px);
+}
+
+.modalBody {
+  padding: 16px 18px 18px;
+}
+
+.docList {
+  display: grid;
+  gap: 12px;
+}
+
+.docRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(10, 58, 138, 0.10);
+  background: rgba(10, 58, 138, 0.03);
+}
+
+.docLeft {
+  display: grid;
+  gap: 4px;
+}
+
+.docKind {
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(10, 58, 138, 0.92);
+}
+
+.docName {
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(21, 36, 58, 0.86);
+}
+
+.docActions {
+  display: flex;
+  gap: 10px;
+}
+
+.docBtn,
+.docBtnGhost {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 900;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.docBtn {
+  border: none;
+  background: linear-gradient(135deg, #0a3a8a, #2f7fbe);
+  color: white;
+  box-shadow: 0 14px 26px rgba(10, 58, 138, 0.22);
+}
+.docBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px rgba(10, 58, 138, 0.26);
+}
+
+.docBtnGhost {
+  background: rgba(10, 58, 138, 0.06);
+  color: rgba(10, 58, 138, 0.92);
+  border: 1px solid rgba(10, 58, 138, 0.12);
+}
+.docBtnGhost:hover {
+  transform: translateY(-1px);
+}
+
+.modalEmpty {
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px dashed rgba(0, 0, 0, 0.16);
+  color: rgba(21, 36, 58, 0.62);
+  font-weight: 800;
+}
+
+/* =========================================
+   Animations (reveal)
+========================================= */
+/* [data-anim] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 560ms ease, transform 560ms ease;
+  will-change: opacity, transform;
+} */
+
+.in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* =========================================
+   Responsive
+========================================= */
+@media (max-width: 1100px) {
+  .agendaGrid {
+    grid-template-columns: 1fr;
+  }
+  .donutWrap {
+    grid-template-columns: 1fr;
+  }
+  .donutStage {
+    width: 100%;
+  }
+  .newsToggle {
+    grid-template-columns: 1fr;
+  }
+  .newsImage {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: 38px;
+  }
+  .heroTitle {
+    font-size: 40px;
+  }
+  .sectionTitle,
+  .sectionTitleAlt {
+    font-size: 32px;
+  }
+  .tabBtn {
+    font-size: 18px;
+  }
+  .heroQuick {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    text-align: left;
+  }
+  .heroQuickDivider {
+    display: none;
+  }
+  .heroQuickCta {
+    width: 100%;
+  }
+  .donutWrap {
+    gap: 14px;
+  }
+  .newsList {
+    max-height: 640px;
+  }
+}
+
+@media (max-width: 420px) {
+  .heroTitle {
+    font-size: 34px;
+  }
+  .newsTitle {
+    font-size: 16px;
+  }
+}

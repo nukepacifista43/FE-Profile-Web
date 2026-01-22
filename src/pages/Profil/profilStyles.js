@@ -1,5 +1,5 @@
-// src/utils/profilStyles.js
-import { theme } from '../Home/styles';
+
+import { theme } from '../Home/HomeStyles';
 
 export const profilStyles = {
   // ================= 1. HERO SECTION =================

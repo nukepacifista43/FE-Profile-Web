@@ -1,22 +1,22 @@
-// src/components/HeroWave/HeroWave.jsx
+// src/components/ui/HeroWave/HeroWave.jsx
 import React from "react";
 import styles from "./HeroWave.module.css";
 
 /**
  * HeroWave
- * SVG background wave untuk HERO
- *
  * Props:
- * - height: number | string  (default: CSS var --hero-wave-h atau 520px)
- * - rotate: number           (default: 180)
- * - top: number | string     (default: -40)
- * - opacity: number          (default: 0.85)
+ * - height: number | string (default: "var(--hero-wave-h, 520px)")
+ * - rotate: number (default: 0)
+ * - top: number | string | "auto" (default: "auto")
+ * - bottom: number | string | "auto" (default: 0)
+ * - opacity: number (default: 1)
  */
 export default function HeroWave({
   height,
-  rotate = 180,
-  top = -40,
-  opacity = 0.85,
+  rotate = 0,
+  top = "auto",
+  bottom = 0,
+  opacity = 1,
   className = "",
   style = {},
 }) {
@@ -25,16 +25,23 @@ export default function HeroWave({
       ? `${height}px`
       : height || "var(--hero-wave-h, 520px)";
 
+  const normalizePos = (v) => {
+    if (v === "auto") return "auto";
+    if (typeof v === "number") return `${v}px`;
+    return v; // string
+  };
+
   return (
     <div
       className={`${styles.wrapper} ${className}`}
       aria-hidden="true"
       style={{
         height: computedHeight,
-        top: typeof top === "number" ? `${top}px` : top,
+        top: normalizePos(top),
+        bottom: normalizePos(bottom),
         opacity,
         transform: `rotate(${rotate}deg)`,
-        ...style,
+        ...style, // ✅ FIX: merge style
       }}
     >
       <svg
@@ -62,7 +69,11 @@ export default function HeroWave({
         />
 
         <defs>
-          <radialGradient id="waveGlow" cx="0" cy="0" r="1"
+          <radialGradient
+            id="waveGlow"
+            cx="0"
+            cy="0"
+            r="1"
             gradientTransform="matrix(741.656 515.718 -511.111 729.249 718 -259)"
             gradientUnits="userSpaceOnUse"
           >

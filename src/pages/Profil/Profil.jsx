@@ -1,7 +1,7 @@
 // src/pages/Profil.jsx
 import React, { useState } from 'react';
 import { profilStyles } from './profilStyles'; 
-import { theme } from '../Home/styles'; 
+import { theme } from '../Home/HomeStyles'; 
 
 const Profil = () => {
   // STATE TOGGLE

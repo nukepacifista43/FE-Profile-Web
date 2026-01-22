@@ -1,3 +1,4 @@
+
 // src/utils/styles.js
 
 export const theme = {
@@ -404,21 +405,23 @@ export const homeStyles = {
   // Container untuk jalur animasi
   bookCarouselWrapper: {
     width: '100%',
-    overflow: 'hidden', // Masking agar tidak scroll horizontal browser
-    padding: '40px 0', // Ruang untuk efek shadow/scale
-  },
+    maxWidth: '1200px',
+    overflow: 'hidden',
+    padding: '40px 0',
+    margin: '0 auto',
+    },
 
   // Style Dasar Kartu Buku
   bookCard: {
-    width: '240px', // Lebar buku
-    height: '360px', // Tinggi buku
-    margin: '0 30px', // Jarak antar buku
+    width: '240px',
+    height: '360px',
+    margin: '0 22px', // lebih rapat & simetris
     position: 'relative',
     transition: 'transform 0.4s ease, box-shadow 0.4s ease',
     borderRadius: '8px',
     cursor: 'pointer',
-    flexShrink: 0, // Agar ukuran tidak mengecil
-  },
+    flexShrink: 0,
+    },
 
   // Gambar Buku
   bookImage: {
@@ -868,3 +871,5 @@ export const footerStyles = {
     cursor: 'pointer',
   }
   };
+
+

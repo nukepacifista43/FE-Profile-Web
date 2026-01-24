@@ -1,5 +1,7 @@
+// src/pages/Publikasi.jsx
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./Publikasi.module.css";
+import HeroWave from "../../components/ui/HeroWave/HeroWave";
 
 /**
  * PUBLIKASI OPSI II (PURE PAGE)
@@ -75,109 +77,38 @@ const IconArrowRight = (props) => (
   </svg>
 );
 
-function HeroWaves() {
-  // Wave “miring” seperti design (layer biru tua + biru muda + gradien radial)
-  return (
-    <div className={styles.heroWaves} aria-hidden="true">
-      <svg
-        className={styles.heroSvg}
-        viewBox="0 0 1440 520"
-        preserveAspectRatio="none"
-      >
-        {/* layer back (radial-ish feel) */}
-        <defs>
-          <radialGradient id="pubRad" cx="50%" cy="-20%" r="120%">
-            <stop offset="0%" stopColor="#FEFEFF" />
-            <stop offset="18%" stopColor="#FEFEFF" />
-            <stop offset="38%" stopColor="#1970B8" />
-            <stop offset="55%" stopColor="#1970B8" />
-            <stop offset="78%" stopColor="#7BADD7" />
-            <stop offset="100%" stopColor="#FEFEFF" />
-          </radialGradient>
-          <filter id="softShadow" x="-20%" y="-40%" width="140%" height="180%">
-            <feDropShadow dx="0" dy="12" stdDeviation="16" floodOpacity="0.22" />
-          </filter>
-        </defs>
 
-        {/* biru muda */}
-        <path
-          d="M0,0 H1440 V220
-             C1320,210 1220,170 1120,140
-             C980,95 820,75 680,95
-             C520,120 400,170 280,195
-             C170,218 90,220 0,220 Z"
-          fill="#B8D3EA"
-        />
-
-        {/* biru tua */}
-        <path
-          d="M0,40 H1440 V260
-             C1310,250 1210,205 1100,165
-             C960,115 800,95 660,118
-             C510,142 395,198 270,228
-             C160,255 86,262 0,260 Z"
-          fill="#5078B1"
-          filter="url(#softShadow)"
-          opacity="0.98"
-        />
-
-        {/* top highlight */}
-        <rect x="0" y="0" width="1440" height="260" fill="url(#pubRad)" opacity="0.22" />
-
-        {/* “cut” putih di tengah (membentuk area putih besar seperti gambar) */}
-        <path
-          d="M0,170
-             C120,170 190,135 280,110
-             C420,72 560,38 720,38
-             C900,38 1030,75 1160,110
-             C1260,138 1340,170 1440,170
-             V520 H0 Z"
-          fill="#F4F6FB"
-        />
-      </svg>
-    </div>
-  );
-}
-
+/* Bottom wave section (sudah ada di file kamu, dipertahankan) */
 function BottomWaves() {
   return (
     <div className={styles.bottomWaves} aria-hidden="true">
-      <svg className={styles.bottomSvg} viewBox="0 0 1440 380" preserveAspectRatio="none">
-        <defs>
-          <radialGradient id="pubRadBottom" cx="50%" cy="-20%" r="140%">
-            <stop offset="0%" stopColor="#FEFEFF" />
-            <stop offset="18%" stopColor="#FEFEFF" />
-            <stop offset="40%" stopColor="#1970B8" />
-            <stop offset="58%" stopColor="#1970B8" />
-            <stop offset="82%" stopColor="#7BADD7" />
-            <stop offset="100%" stopColor="#FEFEFF" />
-          </radialGradient>
-          <filter id="bottomShadow" x="-20%" y="-40%" width="140%" height="180%">
-            <feDropShadow dx="0" dy="8" stdDeviation="12" floodOpacity="0.20" />
-          </filter>
-        </defs>
-
-        <path
-          d="M0,0 H1440 V330
-             C1260,310 1120,260 980,220
-             C820,172 660,150 520,170
-             C380,190 250,240 130,280
-             C80,298 40,312 0,320 Z"
-          fill="#B8D3EA"
-          opacity="0.85"
-        />
-        <path
-          d="M0,30 H1440 V360
-             C1260,335 1120,285 980,245
-             C820,198 660,178 520,198
-             C380,218 250,268 130,308
-             C80,325 40,340 0,350 Z"
-          fill="#5078B1"
-          filter="url(#bottomShadow)"
-          opacity="0.95"
-        />
-        <rect x="0" y="0" width="1440" height="360" fill="url(#pubRadBottom)" opacity="0.18" />
-      </svg>
+      <svg width="100%" height="auto" padding-bottom="0px" viewBox="0 0 1440 572" opacity="80%" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0 15L218.961 214.921C241.36 235.372 268.117 250.461 297.208 259.046L674.275 370.318C712.236 381.52 752.669 381.207 790.452 369.418L1140.6 260.167C1170.45 250.852 1197.7 234.667 1220.17 212.91L1440 0V447H0V15Z" fill="#5078B1"/>
+                <path d="M0 156.389C0 134.117 26.1748 122.154 43.0152 136.73L214.949 285.539C217.621 287.853 220.738 289.597 224.108 290.665L669.292 431.781C709.715 444.595 753.165 444.228 793.366 430.735L1210.39 290.762C1213.76 289.63 1216.86 287.818 1219.51 285.439L1396.61 126.053C1413.34 110.995 1440 122.869 1440 145.379V454.359C1440 467.764 1429.81 478.971 1416.47 480.242L733.927 545.269C732.313 545.423 730.687 545.425 729.072 545.276L23.611 480.179C10.2341 478.944 0 467.723 0 454.289V156.389Z" fill="#B8D3EA"/>
+                <g filter="url(#filter0_d_98_244)">
+                <path d="M-11 279.418C-11 231.954 44.3459 206.013 80.826 236.378L202.206 337.412C207.839 342.1 214.337 345.637 221.332 347.823L712.453 501.263C723.632 504.756 735.624 504.656 746.742 500.977L1208.28 348.288C1215.8 345.799 1222.71 341.744 1228.55 336.389L1353.14 222.095C1389.06 189.151 1447 214.627 1447 263.363V488.177L735.438 563.388C731.585 563.795 727.701 563.801 723.848 563.407L-11 488.177V279.418Z" fill="url(#paint0_radial_98_244)"/>
+                </g>
+                <defs>
+                <filter id="filter0_d_98_244" x="-15" y="207.252" width="1466" height="364.446" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+                <feFlood floodOpacity="0" result="BackgroundImageFix"/>
+                <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                <feOffset dy="4"/>
+                <feGaussianBlur stdDeviation="2"/>
+                <feComposite in2="hardAlpha" operator="out"/>
+                <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+                <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_98_244"/>
+                <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_98_244" result="shape"/>
+                </filter>
+                <radialGradient id="paint0_radial_98_244" cx="0" cy="0" r="1" gradientTransform="matrix(741.656 515.718 -511.111 729.249 718 -259)" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#FEFEFF"/>
+                <stop offset="0.146035" stopColor="#FEFEFF"/>
+                <stop offset="0.336398" stopColor="#1970B8"/>
+                <stop offset="0.467904" stopColor="#1970B8"/>
+                <stop offset="0.696666" stopColor="#7BADD7"/>
+                <stop offset="1" stopColor="#FEFEFF"/>
+                </radialGradient>
+                </defs>
+            </svg>
     </div>
   );
 }
@@ -185,44 +116,38 @@ function BottomWaves() {
 export default function Publikasi() {
   const pageRef = useRevealOnScroll({ threshold: 0.14 });
 
-  // ✅ Ganti path image sesuai folder asset kamu
-  // Contoh: import cover1 from "../../assets/publikasi/menjaga-nadi-negara.jpg";
+  // Mock Books
   const books = useMemo(
     () => [
       {
         id: "b1",
         title: "Menjaga Nadi Negara",
         price: "Rp. 150.000",
-        cover:
-          "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=900&auto=format&fit=crop&q=60",
+        cover: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=900&auto=format&fit=crop&q=60",
       },
       {
         id: "b2",
         title: "SAVE KPK",
         price: "Rp. 150.000",
-        cover:
-          "https://images.unsplash.com/photo-1455885666463-6d4b9181c8d0?w=700&auto=format&fit=crop&q=60",
+        cover: "https://images.unsplash.com/photo-1455885666463-6d4b9181c8d0?w=700&auto=format&fit=crop&q=60",
       },
       {
         id: "b3",
         title: "SAWIT DICURI NARKOBA DICARI",
         price: "Rp. 150.000",
-        cover:
-          "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=700&auto=format&fit=crop&q=60",
+        cover: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=700&auto=format&fit=crop&q=60",
       },
       {
         id: "b4",
         title: "KEADILAN BELUM TERKUBUR",
         price: "Rp. 150.000",
-        cover:
-          "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=700&auto=format&fit=crop&q=60",
+        cover: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=700&auto=format&fit=crop&q=60",
       },
       {
         id: "b5",
         title: "#14 TEROBOSAN",
         price: "Rp. 150.000",
-        cover:
-          "https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=700&auto=format&fit=crop&q=60",
+        cover: "https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=700&auto=format&fit=crop&q=60",
       },
     ],
     []
@@ -326,7 +251,8 @@ export default function Publikasi() {
     <div ref={pageRef} className={styles.pubPage}>
       {/* HERO */}
       <section className={styles.hero}>
-        <HeroWaves />
+        {/* ✅ sekarang pakai 2 svgwrap (atas + bawah) */}
+        <HeroWave height="560px" rotate={180} top={-40} opacity={0.85} />
 
         <div className={styles.heroInner}>
           <h1 className={styles.heroTitle} data-reveal style={{ "--d": "40ms" }}>
@@ -358,7 +284,6 @@ export default function Publikasi() {
               className={styles.ctaButton}
               type="button"
               onClick={() => {
-                // TODO: arahkan ke whatsapp / marketplace / modal
                 window?.alert?.("Aksi: Pesan Sekarang (hubungkan ke WhatsApp / marketplace).");
               }}
               aria-label="Pesan sekarang buku"
@@ -393,9 +318,9 @@ export default function Publikasi() {
                     <p className={styles.metaValue}>Dr. Hinca IP Panjaitan XIII</p>
                     <p className={styles.metaValue}>2026</p>
                     <p className={styles.metaValueLong}>
-                      Buku ini membahas pandangan, pengalaman, serta refleksi kebijakan publik
-                      yang berangkat dari kerja-kerja advokasi dan penguatan institusi. (Mock
-                      sinopsis — ganti sesuai konten asli.)
+                      Buku ini membahas pandangan, pengalaman, serta refleksi kebijakan publik yang
+                      berangkat dari kerja-kerja advokasi dan penguatan institusi. (Mock sinopsis —
+                      ganti sesuai konten asli.)
                     </p>
                   </div>
                 </div>
@@ -547,7 +472,7 @@ export default function Publikasi() {
         </section>
       </main>
 
-      {/* Bottom wave */}
+      {/* Bottom wave section bawah halaman (tetap) */}
       <BottomWaves />
     </div>
   );

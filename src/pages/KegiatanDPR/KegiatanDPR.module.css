@@ -4,7 +4,7 @@
 =========================== */
 
 .page {
-  background: #f9f7f5;
+  background: linear-gradient(180deg, #f9f7f5 0%, #eaf4ff 100%);
   min-height: 100vh;
 }
 

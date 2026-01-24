@@ -1,7 +1,11 @@
 .page {
   min-height: 100vh;
   background: linear-gradient(180deg, #f9f7f5 0%, #eaf4ff 100%);
-  padding-top: 74px;
+  
+}
+
+.main {
+  background-color: linear-gradient(180deg, #f9f7f5 0%, #eaf4ff 100%);
 }
 
 /* ================= HERO - DIPERBAIKI ================= */
@@ -15,14 +19,15 @@
 
 .svgWrapper {
   position: absolute;
-  top: 0;
+  top: -40px;
   left: 0;
   width: 100%;
-  height: 500px;
+  height: 520px;
   z-index: 0;
   pointer-events: none;
   transform: rotate(180deg);
-  opacity: 0.8;
+  opacity: 0.85;
+  filter: drop-shadow(0 14px 40px rgba(0, 0, 0, 0.14));
 }
 
 .heroInner {
@@ -66,7 +71,7 @@
 }
 
 .heroTitle span::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -8px;
   left: 10%;
@@ -79,25 +84,39 @@
 
 /* Hero Main Content - Grid 2 kolom */
 .heroMainContent {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
   max-width: 1000px;
   margin: 0 auto;
-  align-items: start;
 }
+
+/* =====================================================
+   TICKER (ASPIRASI TERKINI) - FIX SESUAI DESIGN
+   - kapsul panjang
+   - 2 bullet tampil bersamaan
+   - tidak pakai absolute (biar 2 baris bisa tampil)
+===================================================== */
 
 /* Ticker Container */
 .tickerContainer {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  background: white;
+  padding: 10px 20px;
+  border-radius: 50px; /* kapsul panjang */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  gap: 20px;
+  width: 100%;
 }
 
+/* Box utama (dibikin kapsul, lebih flat sesuai design) */
 .latestBox {
+  width: 100%;
   background: white;
-  border-radius: 20px;
-  padding: 0;
-  box-shadow: 0 12px 40px rgba(10, 58, 138, 0.18);
+  border-radius: 50px; /* FIX: dari 20px -> kapsul */
+  padding: 14px 22px; /* FIX: lebih compact */
+  box-shadow: 0 12px 40px rgba(10, 58, 138, 0.16);
   border: 1px solid rgba(10, 58, 138, 0.12);
   overflow: hidden;
   text-align: left;
@@ -105,72 +124,83 @@
 }
 
 .latestBox:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 50px rgba(10, 58, 138, 0.22);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 50px rgba(10, 58, 138, 0.2);
 }
 
 .latestHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 24px;
-  background: linear-gradient(90deg, #0a3a8a, #2f7fbe);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0; /* FIX: header kapsul ga perlu padding besar */
+  background: transparent; /* FIX: hilangkan panel gradient biar mirip design */
+  border-bottom: none;
+  margin-bottom: 10px;
 }
 
 .latestPill {
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-  padding: 8px 16px;
-  border-radius: 20px;
+  background: #d1d1d1; /* Abu-abu seperti design */
+  color: #000;
+  padding: 8px 18px;
+  border-radius: 12px;
   font-weight: 800;
   font-size: 14px;
-  letter-spacing: 0.5px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
 }
 
 .latestContent {
-  padding: 24px;
-  min-height: 120px;
+  padding: 0; /* FIX: design lebih flat */
   display: flex;
   align-items: center;
 }
 
+/* Tinggi cukup untuk 2 baris */
 .tickerWrapper {
   width: 100%;
-  height: 40px;
+  height: 72px; /* FIX: dari 40px -> muat 2 baris */
   position: relative;
   overflow: hidden;
-}
-
-.tickerTrack {
-  position: relative;
-  height: 100%;
-}
-
-.tickerItem {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
   display: flex;
   align-items: center;
-  gap: 16px;
-  opacity: 0;
 }
 
+/* Track jadi column (bukan absolute) */
+.tickerTrack {
+  position: relative;
+  height: auto; /* FIX */
+  width: 100%;
+  display: flex; /* FIX */
+  flex-direction: column; /* FIX */
+  gap: 8px; /* FIX */
+}
+
+/* item jadi normal flow agar 2 bullet muncul */
+.tickerItem {
+  position: relative; /* FIX: dari absolute */
+  top: auto;
+  left: auto;
+  right: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 1; /* FIX: default visible */
+  width: 100%;
+  min-width: 0;
+}
+
+/* Animasi tetap ada, tapi lebih halus */
 .tickerEnter {
-  animation: tickerEnter 0.8s ease-out forwards;
+  animation: tickerEnterSoft 0.6s ease-out forwards;
 }
 
 .tickerExit {
-  animation: tickerExit 0.8s ease-out forwards;
+  animation: tickerExitSoft 0.6s ease-out forwards;
 }
 
-@keyframes tickerEnter {
+@keyframes tickerEnterSoft {
   0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
@@ -178,20 +208,20 @@
   }
 }
 
-@keyframes tickerExit {
+@keyframes tickerExitSoft {
   0% {
     opacity: 1;
     transform: translateY(0);
   }
   100% {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: translateY(-8px);
   }
 }
 
 .bullet {
   color: #0a3a8a;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: bold;
   line-height: 1;
   flex-shrink: 0;
@@ -199,48 +229,63 @@
 
 .latestText {
   color: #15243a;
-  font-size: 18px;
+  font-size: 16px; /* sedikit turun biar muat 2 baris */
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.45;
   flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
+/* =====================================================
+   STATS - FIX SESUAI DESIGN (3 KOTAK BIRU TERPISAH)
+===================================================== */
 
 /* Stats Container */
 .statsContainer {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
+/* Ubah dari panel putih -> grid 3 cards */
 .statsGrid {
-  background: white;
-  border-radius: 20px;
-  padding: 30px;
-  box-shadow: 0 12px 40px rgba(10, 58, 138, 0.18);
-  border: 1px solid rgba(10, 58, 138, 0.12);
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  transition: all 0.3s ease;
+  background: transparent; /* FIX */
+  border-radius: 0;
+  padding: 0; /* FIX */
+  box-shadow: none; /* FIX */
+  border: none; /* FIX */
+  display: grid; /* FIX */
+  grid-template-columns: repeat(3, 1fr); /* FIX */
+  gap: 18px; /* FIX */
+  transition: none;
 }
 
 .statsGrid:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 50px rgba(10, 58, 138, 0.22);
+  transform: none;
+  box-shadow: none;
 }
 
+/* tiap stat jadi card biru */
 .statItem {
   text-align: center;
-  padding: 0 0 24px;
+  padding: 26px 18px; /* FIX */
   position: relative;
+  background: linear-gradient(135deg, #0a3a8a, #2f7fbe); /* FIX */
+  border-radius: 18px; /* FIX */
+  box-shadow: 0 14px 34px rgba(10, 58, 138, 0.32); /* FIX */
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .statItem:last-child {
-  padding-bottom: 0;
+  padding-bottom: 26px;
 }
 
 .statTitle {
   font-size: 12px;
-  color: #666;
+  color: rgba(255, 255, 255, 0.85); /* FIX */
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 1.5px;
@@ -248,26 +293,25 @@
 }
 
 .statNumber {
-  font-size: 48px;
+  font-size: 42px; /* FIX: sedikit turun biar proporsional */
   font-weight: 900;
-  color: #0a3a8a;
+  color: #ffffff; /* FIX */
   line-height: 1;
   margin-bottom: 8px;
-  font-family: ui-monospace, 'SF Mono', Monaco, 'Cascadia Code', monospace;
-  text-shadow: 0 4px 8px rgba(10, 58, 138, 0.15);
+  font-family: ui-monospace, "SF Mono", Monaco, "Cascadia Code", monospace;
+  text-shadow: 0 6px 14px rgba(0, 0, 0, 0.25); /* FIX */
 }
 
 .statSubtitle {
-  font-size: 14px;
-  color: #888;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.88); /* FIX */
   font-weight: 600;
   line-height: 1.4;
 }
 
+/* Divider tidak dipakai lagi */
 .statDivider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(10, 58, 138, 0.1), transparent);
-  margin: 0 10px;
+  display: none; /* FIX */
 }
 
 /* ================= MAIN ================= */
@@ -480,7 +524,31 @@
 
 /* ================= FORM ================= */
 .contactBlock {
+  position: relative;
   margin-bottom: 60px;
+  padding: 80px 0;
+
+}
+.contactBlock::after {
+  content: "";
+  position: absolute;
+  right: -180px;
+  top: 20%;
+  width: 1000px;
+  height: 1000px;
+  background: radial-gradient(
+      circle at 85% 40%,
+      rgba(255, 214, 0, 0.55) 10%,
+      rgba(255, 214, 0, 0.35) 22%,
+      rgba(255, 214, 0, 0.18) 38%,
+      rgba(255, 214, 0, 0.06) 55%,
+      transparent 70%
+    );
+}
+
+.contactBlock > * {
+  position: relative;
+  z-index: 1;
 }
 
 .contactHead {
@@ -510,6 +578,7 @@
   padding: 40px;
   box-shadow: 0 10px 40px rgba(10, 58, 138, 0.1);
   border: 1px solid rgba(10, 58, 138, 0.08);
+  opacity: 70%;
 }
 
 .formRow {
@@ -538,6 +607,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  opacity: 100%;
 }
 
 .required {
@@ -556,6 +626,7 @@
   font-family: inherit;
   background: white;
   transition: all 0.2s ease;
+  opacity: 100%;
 }
 
 .formInput:focus,
@@ -702,7 +773,7 @@
   border-radius: 30px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 25px rgba(10, 58, 138, 0.3);
+  box-shadow: 0 8px 25px rgba(10, 58, 138, 0.6);
   letter-spacing: 1px;
 }
 
@@ -821,19 +892,24 @@
     gap: 30px;
     max-width: 600px;
   }
-  
+
   .topGrid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
-  
+
   .formRow {
     grid-template-columns: 1fr;
   }
-  
+
   .heroTitle {
     font-size: 48px;
     margin-bottom: 40px;
+  }
+
+  /* stats jadi 1 kolom di tablet */
+  .statsGrid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -841,40 +917,40 @@
   .hero {
     padding: 100px 0 50px;
   }
-  
+
   .heroTitle {
     font-size: 36px;
     margin-bottom: 30px;
   }
-  
+
   .heroBadge {
     font-size: 14px;
     padding: 8px 20px;
     margin-bottom: 20px;
   }
-  
+
   .statNumber {
     font-size: 40px;
   }
-  
+
   .contactTitle {
     font-size: 28px;
   }
-  
+
   .form {
     padding: 30px 20px;
   }
-  
+
   .sectionTitle {
     font-size: 20px;
   }
-  
+
   .stepItem {
     flex-direction: column;
     text-align: center;
     gap: 15px;
   }
-  
+
   .stepNo {
     margin: 0 auto;
   }
@@ -884,48 +960,44 @@
   .hero {
     padding: 80px 0 40px;
   }
-  
+
   .heroTitle {
     font-size: 28px;
   }
-  
+
   .heroBadge {
     font-size: 12px;
     padding: 6px 15px;
   }
-  
+
   .contactTitle {
     font-size: 24px;
   }
-  
+
   .contactSub {
     font-size: 16px;
   }
-  
+
   .submitButton {
     width: 100%;
     padding: 14px;
   }
-  
+
   .faqQuestion {
     font-size: 14px;
     padding: 15px;
   }
-  
+
   .faqAnswer {
     padding: 0 15px 15px;
     font-size: 13px;
   }
-  
+
   .latestText {
-    font-size: 16px;
+    font-size: 15px;
   }
-  
+
   .statNumber {
     font-size: 36px;
-  }
-  
-  .statsGrid {
-    padding: 20px;
   }
 }

@@ -16,20 +16,25 @@ export const profilStyles = {
   },
 
   imageContainer: {
-    width: '100%',
-    height: '100%',
-    position: 'relative',
-    margin: 0,
-    padding: 0,
-    lineHeight: 0, 
+      width: '100%',
+      height: '100%',
+      position: 'relative',
+      margin: 0,
+      padding: 0,
+      lineHeight: 0,
+      display: 'flex',
+      justifyContent: 'flex-start',
+      alignItems: 'flex-end',
   },
 
   heroImage: {
-    width: '30%', 
-    height: 'auto', 
+    width: 'clamp(340px, 40vw, 680px)',   // bikin besar & tetap aman
+    maxWidth: '680px',
+    height: 'auto',
     display: 'block',
     objectFit: 'contain',
-    margin: '0 auto', 
+    margin: '0',                          // jangan auto-center (biar bisa “kiri”)
+    transform: 'translateY(24px)',        // nempel wave (atur kalau perlu)
   },
 
   mapLayer: {
@@ -47,15 +52,13 @@ export const profilStyles = {
 
   svgWrapper: {
     position: 'absolute',
-    bottom: '-1px', 
+    bottom: 0,             // ⬅️ BUKAN translate bebas
     left: 0,
     width: '100%',
     height: 'auto',
-    transform: 'translateY(30%)', 
-    zIndex: 30, 
+    transform: 'translateY(30%)', // sama persis dengan Home
+    zIndex: 30,
     pointerEvents: 'none',
-    lineHeight: 0,
-    filter: 'drop-shadow(0px 10px 15px rgba(0, 50, 134, 0.3))',
   },
 
   // ================= 2. KONTEN BIOGRAFI =================

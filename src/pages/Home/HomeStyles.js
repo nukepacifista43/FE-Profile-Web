@@ -440,10 +440,11 @@ export const homeStyles = {
     transform: 'translateX(-50%)',
     width: '260px',
     backgroundColor: 'white',
-    padding: '15px',
+    // padding: '20px',
+    marginBottom : '20px', 
     borderRadius: '10px',
     boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
-    zIndex: 20,
+    zIndex: 25,
     textAlign: 'center',
     border: `2px solid ${theme.colors.secondaryYellow}`,
     opacity: 0, // Default sembunyi

@@ -188,9 +188,9 @@ const Home = () => {
         {/* HEADER BUKU */}
         <div style={homeStyles.bookHeader}>
           <div style={homeStyles.decoBoxContainer}>
-            <div style={{ ...homeStyles.decoBox, width: "54px", height: "23px", backgroundColor: theme.colors.primaryBlue }} />
-            <div style={{ ...homeStyles.decoBox, width: "33px", height: "23px", backgroundColor: theme.colors.secondaryYellow }} />
-            <div style={{ ...homeStyles.decoBox, width: "18px", height: "23px", backgroundColor: theme.colors.decoGray }} />
+            <div style={{ ...homeStyles.decoBox, width: "54px", height: "25px", backgroundColor: theme.colors.primaryBlue }} />
+            <div style={{ ...homeStyles.decoBox, width: "33px", height: "25px", backgroundColor: theme.colors.secondaryYellow }} />
+            <div style={{ ...homeStyles.decoBox, width: "18px", height: "25px", backgroundColor: theme.colors.decoGray }} />
           </div>
           <h2 style={homeStyles.bookTitle}>Buku</h2>
         </div>
@@ -225,7 +225,7 @@ const Home = () => {
                       ...homeStyles.bookPopup,
                       opacity: isHovered ? 1 : 0,
                       visibility: isHovered ? "visible" : "hidden",
-                      bottom: isHovered ? "-60px" : "-20px",
+                      bottom: isHovered ? "-20px" : "-20px",
                     }}
                   >
                     <div style={homeStyles.popupPrice}>{book.price}</div>

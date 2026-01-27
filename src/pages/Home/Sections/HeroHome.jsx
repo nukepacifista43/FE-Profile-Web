@@ -1,60 +1,37 @@
-import HeroContainer from "../../../components/layout/HeroContainer";
-import HeroWave from "../../../components/ui/HeroWave/HeroWave";
+// src/pages/Home/Sections/HeroHome.jsx
+import React from "react";
+import styles from "../Home.module.css";
 
 export default function HeroHome() {
   return (
-    <div className="relative w-full bg-[#F4F4F4] overflow-visible">
-      <section className="relative w-full leading-none">
-        <HeroContainer
-          imageSrc="/images/hero-hinca-bg.jpeg"
-          imageAlt="Hinca Pandjaitan"
-          className="relative overflow-visible"
+    <section className={`${styles.section} ${styles.heroSection}`}>
+      <div className={styles.heroContainer}>
+        <img
+          src="/images/hero-hinca-bg.jpeg"
+          alt="Hinca Pandjaitan"
+          className={`${styles.heroImage} ${styles.imageHeroMain} fade-in`}
+        />
+      </div>
+
+      <div className={styles.heroSvgWrapper}>
+        <svg
+          width="100%"
+          height="auto"
+          viewBox="0 0 1440 572"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
         >
-          {/* Konten */}
-          <div className="relative z-30 max-w-7xl mx-auto px-5 pt-24 md:pt-28 pb-24">
-            <div className="max-w-2xl text-white">
-              <h2 className="text-base md:text-lg font-medium opacity-90 mb-2">
-                Mengenal lebih dekat
-              </h2>
-              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
-                HINCA PANDJAITAN XIII
-              </h1>
-              <p className="text-sm md:text-base leading-relaxed opacity-85">
-                Hinca Pandjaitan adalah politikus Indonesia, anggota DPR RI, dan pakar hukum pidana.
-                Ia dikenal vokal dalam isu legislasi, penegakan hukum, serta demokrasi.
-              </p>
-
-              <button className="mt-7 inline-flex items-center gap-2 font-semibold text-[#FFB703] hover:opacity-90 transition">
-                Lihat selengkapnya <span className="text-xl">→</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Map background */}
-          <div className="absolute inset-x-0 bottom-[14%] z-10 w-full h-[240px] pointer-events-none opacity-30">
-            <img
-              src="/images/indo-map.png"
-              alt="Map Indonesia"
-              className="w-full h-full object-contain object-bottom"
-            />
-          </div>
-
-          {/* Wave */}
-          <HeroWave
-            height={220}     // ✅ kunci: jangan 400
-            rotate={0}
-            opacity={1}
-            className="z-20 pointer-events-none"
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              bottom: "-2px",
-              width: "100%",
-            }}
+          <path
+            d="M0 15L218.961 214.921C241.36 235.372 268.117 250.461 297.208 259.046L674.275 370.318C712.236 381.52 752.669 381.207 790.452 369.418L1140.6 260.167C1170.45 250.852 1197.7 234.667 1220.17 212.91L1440 0V447H0V15Z"
+            fill="#5078B1"
           />
-        </HeroContainer>
-      </section>
-    </div>
+          <path
+            d="M0 156.389C0 134.117 26.1748 122.154 43.0152 136.73L214.949 285.539C217.621 287.853 220.738 289.597 224.108 290.665L669.292 431.781C709.715 444.595 753.165 444.228 793.366 430.735L1210.39 290.762C1213.76 289.63 1216.86 287.818 1219.51 285.439L1396.61 126.053C1413.34 110.995 1440 122.869 1440 145.379V454.359C1440 467.764 1429.81 478.971 1416.47 480.242L733.927 545.269C732.313 545.423 730.687 545.425 729.072 545.276L23.611 480.179C10.2341 478.944 0 467.723 0 454.289V156.389Z"
+            fill="#B8D3EA"
+          />
+        </svg>
+      </div>
+    </section>
   );
 }

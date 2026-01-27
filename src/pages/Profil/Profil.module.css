@@ -142,6 +142,7 @@
 
   .heroText {
     align-items: flex-start;
+    align-self: center;
   }
 
   .heroName {
@@ -171,6 +172,10 @@
 
   .heroDesc {
     font-size: 15px;
+  }
+    .heroText {
+    align-items: flex-start;
+    align-self: center;
   }
 }
 

@@ -3,6 +3,7 @@ import { theme } from '../Home/HomeStyles';
 
 export const profilStyles = {
   // ================= 1. HERO SECTION =================
+  
   heroSection: {
     position: 'relative',
     width: '100%',

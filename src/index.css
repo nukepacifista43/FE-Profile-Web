@@ -8,11 +8,15 @@
 body {
   margin: 0; /* PENTING: Menghilangkan margin putih di pinggir */
   padding: 0;
-  min-width: 320px;
+  min-width: 400px;
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 html {
   scroll-behavior: smooth; /* Agar saat klik menu, scrollnya halus */
+  max-width: 100%;
+  overflow-x: hidden;
 }
 

@@ -1,64 +1,86 @@
-import Section from "../../../components/layout/Section";
-import Container from "../../../components/layout/Container";
-import SectionHeader from "../../../components/layout/Sectionheader";
+// src/pages/Home/Sections/NewsSection.jsx
+import React from "react";
+import styles from "../Home.module.css";
 
-const smallNews = [1, 2, 3];
-
-export default function NewsSection() {
+export default function NewsSection({ sectionRefs, isVisible, newsTabs, activeTab, setActiveTab }) {
   return (
-    <Section className="bg-[#F8F9FC] py-24">
-      <Container>
-        <SectionHeader title="Berita Terkini" className="mb-10" />
+    <section
+      id="news"
+      ref={(el) => (sectionRefs.current.news = el)}
+      className={[
+        styles.section,
+        styles.sectionNews,
+        styles.sectionContainer,
+        isVisible.news ? styles.sectionVisible : "",
+      ].join(" ")}
+    >
+      <div className={styles.newsContainer}>
+        <div className={styles.newsHeader}>
+          <div>
+            <div className={styles.decorationBoxes}>
+              <span
+                className={`${styles.decorationBox} ${styles.decorationBoxBlue} ${styles.animationDecoBox}`}
+              />
+              <span
+                className={`${styles.decorationBox} ${styles.decorationBoxYellow} ${styles.animationDecoBox}`}
+              />
+              <span
+                className={`${styles.decorationBox} ${styles.decorationBoxGray} ${styles.animationDecoBox}`}
+              />
+            </div>
 
-        {/* Tabs (mock) */}
-        <div className="flex flex-wrap gap-8 mb-10 text-lg md:text-2xl">
-          <button className="font-bold text-[#FFB703]">All</button>
-          <button className="text-gray-400 hover:text-gray-600 transition">Opini</button>
-          <button className="text-gray-400 hover:text-gray-600 transition">Rapat</button>
-          <button className="text-gray-400 hover:text-gray-600 transition">Wawancara</button>
-          <button className="text-gray-400 hover:text-gray-600 transition">Dapil</button>
+            <h2 className={styles.titleNews}>Berita Terkini</h2>
+            <div className={styles.titleUnderline} />
+          </div>
+
+          <div className={styles.newsTabs}>
+            {newsTabs.map((tab) => (
+              <div
+                key={tab}
+                className={`${styles.newsTab} ${activeTab === tab ? styles.tabActive : ""}`}
+                onClick={() => setActiveTab(tab)}
+              >
+                {tab}
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Featured */}
-        <div className="bg-white rounded-xl overflow-hidden shadow-sm flex flex-col lg:flex-row mb-10">
-          <div className="lg:w-1/2 h-[280px] lg:h-auto overflow-hidden">
-            <img src="/images/hero-hinca-bg.jpeg" alt="Berita Utama" className="w-full h-full object-cover hover:scale-105 transition duration-500" />
+        <div className={`${styles.featuredNewsCard} ${styles.cardHoverLift}`}>
+          <div className={styles.featuredNewsImage}>
+            <img src="/images/hero-hinca-bg.jpeg" alt="Berita Utama" className={styles.newsImage} />
           </div>
-          <div className="lg:w-1/2 p-8 flex flex-col">
-            <span className="inline-flex self-start bg-gray-200 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">
-              Opini
-            </span>
-            <h3 className="mt-4 text-2xl font-extrabold text-black leading-snug">
-              Makanan Hinca Selama kunjungan di Asahan dan sekitarnya
-            </h3>
-            <div className="mt-auto pt-6 text-sm text-gray-500 flex items-center gap-2">
+
+          <div className={styles.featuredNewsContent}>
+            <div className={styles.newsTag}>Opini</div>
+            <h3 className={styles.newsTitleLarge}>Makanan Hinca Selama kunjungan di Asahan dan sekitarnya</h3>
+            <div className={styles.newsDate}>
               <span>📅</span> 15 Desember 2025
             </div>
           </div>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {smallNews.map((_, idx) => (
-            <div key={idx} className="bg-white rounded-xl overflow-hidden shadow-sm hover:-translate-y-1 transition">
-              <div className="h-[200px] overflow-hidden">
-                <img src="/images/hero-hinca-bg.jpeg" alt="Berita" className="w-full h-full object-cover hover:scale-105 transition duration-500" />
+        <div className={styles.newsGrid}>
+          {[1, 2, 3].map((n) => (
+            <div key={n} className={`${styles.newsCard} ${styles.cardHoverLift}`}>
+              <div className={styles.newsCardImage}>
+                <img src="/images/hero-hinca-bg.jpeg" alt="Berita" className={styles.newsImage} />
               </div>
-              <div className="p-6 flex flex-col h-[220px]">
-                <span className="inline-flex self-start bg-gray-200 text-gray-700 text-xs font-semibold px-3 py-1 rounded-md">
-                  Opini
-                </span>
-                <h4 className="mt-3 text-lg font-extrabold leading-snug">
-                  Makanan Hinca Selama kunjungan di Asahan dan sekitarnya
-                </h4>
-                <div className="mt-auto pt-5 text-sm text-gray-500 flex items-center gap-2">
+
+              <div className={styles.newsCardContent}>
+                <div>
+                  <div className={styles.newsTag}>Opini</div>
+                  <h4 className={styles.newsTitleSmall}>Makanan Hinca Selama kunjungan di Asahan dan sekitarnya</h4>
+                </div>
+
+                <div className={styles.newsDate}>
                   <span>📅</span> 15 Desember 2025
                 </div>
               </div>
             </div>
           ))}
         </div>
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 }

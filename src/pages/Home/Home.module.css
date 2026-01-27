@@ -1,22 +1,1103 @@
-/* Home.module.css */
+/* ===========================
+   HOME MODULE (STYLE LAMA + RESPONSIVE PRO)
+   =========================== */
 
-/* ===== Home Only: Book Carousel ===== */
-@keyframes homeBookScroll {
-  0% {
-    transform: translateX(0);
+:root{
+  --primary-blue:#003286;
+  --secondary-yellow:#FFB703;
+  --text-white:#FFFFFF;
+  --text-black:#000000;
+  --bg-gray:#F4F4F4;
+  --bg-soft:#F9F7F5;
+  --bg-panel:#F4F6FB;
+  --deco-gray:#D9D9D9;
+
+  --shadow-soft:0 12px 30px rgba(0,0,0,.10);
+  --shadow-hover:0 18px 44px rgba(0,0,0,.16);
+
+  --font-main:'Inter', sans-serif;
+  --font-heading:'Lexend', sans-serif;
+}
+
+/* ==== GLOBAL HELPERS ==== */
+:global(.fade-in){ animation: fadeIn 1s ease both; }
+@keyframes fadeIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+@keyframes decoWiggle{ 0%,100%{transform:translateY(0); opacity:.9;} 50%{transform:translateY(-6px); opacity:1;} }
+@keyframes marqueeBooks{ 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+/* Anti horizontal scroll (penting biar gak geser kanan-kiri) */
+:global(body){
+  overflow-x:hidden;
+}
+
+/* ===========================
+   BASE
+   =========================== */
+.section{
+  width:100%;
+  position:relative;
+  font-family:var(--font-main);
+  color:var(--text-black);
+}
+
+.container{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 clamp(16px, 4vw, 48px);
+}
+
+/* Reveal on scroll */
+.sectionContainer{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .7s ease, transform .7s ease;
+  will-change:opacity, transform;
+}
+.sectionVisible{ opacity:1; transform:translateY(0); }
+
+/* ===========================
+   DECORATION BOXES (style lama)
+   =========================== */
+.decorationBoxes{ display:flex; gap:10px; margin-bottom:18px; }
+.decorationBox{ border-radius:3px; box-shadow:0 10px 20px rgba(0,0,0,.08); }
+.decorationBoxBlue{ width:64px; height:22px; background:var(--primary-blue); }
+.decorationBoxYellow{ width:44px; height:22px; background:var(--secondary-yellow); }
+.decorationBoxGray{ width:24px; height:22px; background:var(--deco-gray); }
+.animationDecoBox{ animation:decoWiggle 2.6s ease-in-out infinite; }
+
+.titleUnderline{
+  width:90px;
+  height:5px;
+  border-radius:999px;
+  margin-top:12px;
+  background:linear-gradient(90deg, var(--secondary-yellow), rgba(255,183,3,.25));
+}
+
+/* ===========================
+   BUTTONS (style lama)
+   =========================== */
+.button{
+  font-family:var(--font-main);
+  font-weight:700;
+  border:none;
+  cursor:pointer;
+  border-radius:999px;
+  padding:12px 28px;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  text-decoration:none;
+  user-select:none;
+}
+.button:hover{ transform:translateY(-3px); box-shadow:0 10px 20px rgba(0,0,0,.12); }
+
+.buttonYellow{ background:var(--secondary-yellow); color:#000; }
+.buttonPrimary{ background:var(--primary-blue); color:#fff; }
+
+.buttonWithArrow{ padding-right:24px; }
+.buttonArrow{ font-weight:900; font-size:18px; line-height:1; }
+
+.buttonSubmit{
+  width:100%;
+  background:var(--secondary-yellow);
+  color:#000;
+  padding:14px 22px;
+  border-radius:999px;
+  font-size:16px;
+}
+.buttonBuy{
+  padding:15px 56px;
+  background:#2d68b0;
+  color:#fff;
+  font-size:18px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,.18);
+}
+.buyButtonContainer{ margin-top:44px; display:flex; justify-content:center; }
+
+/* ===========================
+   HERO (style lama)
+   =========================== */
+.heroSection{
+  position:relative;
+  width:100%;
+  height:auto;
+  background:var(--bg-gray);
+  overflow:visible;
+  z-index:20;
+  margin:0;
+  padding:0;
+  line-height:0;
+}
+
+.heroContainer{
+  width:100%;
+  position:relative;
+  margin:0;
+  padding:0;
+  height:auto;
+}
+
+.heroImage{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain; /* gaya lama */
+}
+
+.imageHeroMain{
+  filter:contrast(1.02) saturate(1.02);
+}
+
+/* SVG tumpah */
+.heroSvgWrapper{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:auto;
+  transform:translateY(30%);
+  z-index:30;
+  pointer-events:none;
+  filter:drop-shadow(0px 10px 15px rgba(0,50,134,.30));
+}
+
+/* ===========================
+   ABOUT (rapi + responsif)
+   =========================== */
+.sectionAbout{
+  background:#fff;
+  position:relative;
+  z-index:10;
+
+  /* dulu 15vw, tapi biar konsisten & aman: */
+  padding-top:clamp(140px, 15vw, 240px);
+  padding-bottom:clamp(60px, 6vw, 100px);
+}
+
+.containerAbout{
+  display:grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap:clamp(22px, 4vw, 52px);
+  align-items:center;
+}
+
+.aboutColumnLeft{ min-width:0; }
+
+.titleAbout{
+  font-family:var(--font-heading);
+  font-weight:600;
+  font-size:clamp(34px, 4vw, 56px);
+  line-height:1.1;
+  letter-spacing:-0.02em;
+  color:var(--primary-blue);
+  margin:0 0 18px 0;
+}
+
+.titleHighlight{ font-weight:900; }
+
+.textAbout{
+  font-family:var(--font-main);
+  font-weight:400;
+  font-size:clamp(15px, 1.4vw, 20px);
+  line-height:1.7;
+  text-align:justify;
+  color:#0e0e0e;
+  margin:0 0 22px 0;
+}
+
+.aboutColumnRight{
+  display:flex;
+  justify-content:flex-end;
+}
+
+.aboutImageWrap{
+  position:relative;
+  width:min(680px, 100%);
+  aspect-ratio: 694 / 462;
+  border-radius:100px 100px 100px 0;
+  border:4px solid var(--secondary-yellow);
+  box-shadow:0 20px 40px rgba(0,50,134,.15);
+  overflow:hidden;
+  background:#fff;
+}
+
+.aboutImage{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s ease;
+}
+
+.aboutImageWrap:hover .aboutImage{ transform:scale(1.05); }
+
+.factsPanel{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:16px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-radius:18px;
+  padding:12px 14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.18);
+}
+
+.factRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:7px 0;
+  border-bottom:1px solid rgba(0,0,0,.06);
+  font-size:13px;
+}
+.factRow:last-child{ border-bottom:none; }
+
+/* ===========================
+   SERVICES (ini yang paling “ngambang” di screenshot)
+   - buat jadi grid responsif rapi
+   =========================== */
+.sectionServices{
+  background:var(--bg-gray);
+  padding:clamp(70px, 8vw, 120px) 0;
+  position:relative;
+  overflow:hidden;
+}
+
+.servicesMapBackground{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:min(1100px, 120vw);
+  opacity:.08;
+  z-index:0;
+  pointer-events:none;
+}
+
+.servicesHeader{
+  position:relative;
+  z-index:2;
+  margin-bottom:clamp(28px, 5vw, 70px);
+}
+
+.titleServices{
+  font-family:var(--font-heading);
+  font-weight:700;
+  font-size:clamp(34px, 4vw, 56px);
+  color:var(--primary-blue);
+  margin:0;
+}
+
+.servicesCardsContainer{
+  position:relative;
+  z-index:2;
+
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:clamp(14px, 2.6vw, 30px);
+
+  align-items:stretch;
+}
+
+/* card base = style lama */
+.cardService{
+  border:3px solid transparent;
+  background:
+    linear-gradient(var(--primary-blue), var(--primary-blue)) padding-box,
+    linear-gradient(to bottom right, #E43681, #3658BA) border-box;
+
+  color:#fff;
+  position:relative;
+  box-shadow:0 10px 20px rgba(0,0,0,.10);
+  transition:transform .3s ease, box-shadow .3s ease;
+  cursor:pointer;
+  overflow:hidden;
+
+  padding:22px 18px;
+  min-height: 280px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:42px; /* default rapi */
+}
+
+/* radius khas lama untuk desktop */
+.servicesCardsContainer .cardService:nth-child(1){ border-radius:0px 60px 60px 0px; }
+.servicesCardsContainer .cardService:nth-child(2){ border-radius:60px; }
+.servicesCardsContainer .cardService:nth-child(3){ border-radius:60px 0px 0px 60px; }
+
+.cardPattern{
+  position:absolute;
+  inset:-2px;
+  background:
+    radial-gradient(520px 200px at 10% 10%, rgba(255,255,255,.08), transparent 60%),
+    radial-gradient(420px 240px at 90% 60%, rgba(255,183,3,.10), transparent 65%);
+  pointer-events:none;
+}
+
+.cardIconContainer{
+  height:110px;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:10px;
+  position:relative;
+  z-index:2;
+}
+
+.cardIcon{
+  width:92px;
+  height:auto;
+  object-fit:contain;
+  filter:brightness(0) invert(1);
+  transition:transform .3s ease;
+}
+
+.servicesCardsContainer .cardService:nth-child(3) .cardIcon{ width:118px; }
+
+.cardContent{
+  text-align:center;
+  position:relative;
+  z-index:2;
+  padding:0 8px;
+}
+
+.cardTitle{
+  font-family:var(--font-heading);
+  font-size:20px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin:0 0 12px 0;
+}
+
+.cardDescription{
+  margin:0 0 16px 0;
+  color:rgba(255,255,255,.92);
+  font-size:14px;
+  line-height:1.55;
+}
+
+.cardButton{
+  margin-top:auto;
+  padding:12px 34px;
+  background:rgba(255,255,255,.20);
+  border:2px solid rgba(255,255,255,.40);
+  border-radius:999px;
+  color:#fff;
+  font-size:14px;
+  text-decoration:none;
+  transition:all .3s ease;
+  position:relative;
+  z-index:2;
+  font-weight:800;
+  letter-spacing:.4px;
+}
+
+.cardButton:hover{
+  background:var(--secondary-yellow);
+  color:#000;
+  border-color:var(--secondary-yellow);
+}
+
+.cardHoverEffect:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 40px rgba(0,0,0,.18);
+}
+
+.cardService:hover .cardIcon{ transform:scale(1.08); }
+
+/* ===========================
+   BOOKS (tetap gaya lama + responsive)
+   =========================== */
+.sectionBooks{
+  background:#F8FAFC;
+  padding:clamp(70px, 8vw, 120px) 0;
+  overflow:hidden;
+  position:relative;
+  z-index:10;
+}
+
+.booksPattern{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 20% 80%, rgba(184,211,234,.20) 0%, transparent 50%);
+  z-index:1;
+  pointer-events:none;
+}
+
+.booksHeader{
+  width:100%;
+  margin:0 auto clamp(26px, 4vw, 60px) auto;
+  position:relative;
+  z-index:2;
+}
+
+.titleBooks{
+  font-family:var(--font-heading);
+  font-weight:900;
+  font-size:clamp(34px, 4vw, 56px);
+  color:var(--primary-blue);
+  margin:0;
+}
+
+.booksCarouselContainer{
+  width:100%;
+  overflow:hidden;
+  padding:clamp(18px, 3vw, 40px) 0;
+  position:relative;
+  z-index:2;
+}
+
+.booksCarousel{
+  display:flex;
+  align-items:center;
+  width:fit-content;
+  animation:marqueeBooks 18s linear infinite;
+  gap:18px;
+}
+
+.carouselPaused{ animation-play-state:paused; }
+
+.bookCard{
+  width:clamp(170px, 18vw, 240px);
+  height:clamp(250px, 26vw, 360px);
+  position:relative;
+  transition:transform .4s ease;
+  border-radius:10px;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.bookCard:hover{ transform:translateY(-6px); }
+
+.bookImage{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow:0 10px 18px rgba(0,0,0,.20);
+  display:block;
+}
+
+.bookPopup{
+  position:absolute;
+  bottom:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:clamp(220px, 24vw, 260px);
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,.20);
+  z-index:25;
+  text-align:center;
+  border:2px solid var(--secondary-yellow);
+  opacity:0;
+  visibility:hidden;
+  transition:all .3s ease;
+  padding:14px 12px;
+}
+.bookCard:hover .bookPopup{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(-50%) translateY(-6px);
+}
+
+.popupPrice{
+  color:var(--primary-blue);
+  font-weight:900;
+  font-size:18px;
+  margin-bottom:6px;
+}
+.popupDescription{
+  color:#555;
+  font-size:12px;
+  line-height:1.4;
+  margin:0;
+}
+
+/* ===========================
+   ASPIRASI (FIX + RESPONSIVE ALL)
+   =========================== */
+.sectionAspiration{
+  position: relative;
+  width: 100%;
+  background: var(--primary-blue);
+  color: #fff;
+  overflow: hidden;
+
+  /* padding adaptif */
+  padding: clamp(30px, 5vw, 100px) 0 clamp(70px, 8vw, 120px) 0;
+}
+
+.aspirationPattern{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(700px 320px at 18% 20%, rgba(255,183,3,.14), transparent 80%),
+    radial-gradient(680px 360px at 85% 70%, rgba(255,255,255,.10), transparent 92%);
+  pointer-events:none;
+  opacity:1;
+}
+
+/* grid 2 kolom, tapi tetap punya max width */
+.aspirationContainer{
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: clamp(18px, 4vw, 70px);
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* kiri */
+.aspirationColumnLeft{
+  min-width: 0;
+}
+
+.titleAspiration{
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px 0;
+}
+
+.titleHighlightYellow{ color: var(--secondary-yellow); }
+.titleBold{ color: #fff; font-weight: 900; }
+
+.textAspiration{
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.65;
+  margin: 0 0 26px 0;
+  color: rgba(255,255,255,.92);
+  max-width: 560px;
+}
+
+/* form */
+.aspirationForm{
+  display: grid;
+  width: 100%;
+  max-width: 800px;
+  align-items: center;
+  background: rgba(255,255,255,.94);
+  border-radius: 26px;
+  border: 2px solid rgba(255,183,3,.45);
+  box-shadow: 0 24px 55px rgba(0,0,0,.22);
+
+  /* ❌ padding: clamp(16px, 100vw, 50px); */
+  /* ✅ FIX: biar mengecil di mobile */
+  padding: clamp(14px, 3.5vw, 44px);
+
+  overflow: hidden;
+}
+
+/* input */
+.formInput,
+.formTextarea{
+  width: 100%;
+  border: 1px solid rgba(0,0,0,.12);
+  border-radius: 16px;
+  padding: 14px 16px;
+  align-self: center;
+
+  font-size: 15px;
+  font-family: var(--font-main);
+  background: #fff;
+  outline: none;
+
+  transition: border-color .18s ease, box-shadow .18s ease;
+  margin-bottom: 14px;
+}
+
+.formInput::placeholder,
+.formTextarea::placeholder{
+  color: rgba(0,0,0,.55);
+  font-weight: 600;
+}
+
+.formInput:focus,
+.formTextarea:focus{
+  border-color: rgba(0,50,134,.45);
+  box-shadow: 0 0 0 4px rgba(0,50,134,.12);
+}
+
+.formTextarea{
+  min-height: clamp(180px, 18vw, 260px);
+  resize: vertical;
+}
+
+/* tombol bawah (biar ga kepotong) */
+.buttonSubmit{
+  width: 100%;
+  border-radius: 999px;
+  padding: 16px 22px;
+  font-size: 16px;
+  font-weight: 900;
+  background: var(--secondary-yellow);
+  color: #000;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+
+/* Laptop kecil / tablet landscape */
+@media (max-width: 1100px){
+  .aspirationContainer{
+    grid-template-columns: 1fr;
+    align-items: start;
   }
-  100% {
-    transform: translateX(-33.33%);
+
+  .aspirationForm{
+    justify-self: start;
+    max-width: 760px;
   }
 }
 
-/* Track animasi */
-.bookTrack {
-  animation: homeBookScroll 30s linear infinite;
-  will-change: transform;
+/* Tablet */
+@media (max-width: 820px){
+  .titleAspiration{
+    font-size: clamp(36px, 7vw, 52px);
+  }
+
+  .aspirationForm{
+    border-radius: 22px;
+    max-width: 100%;
+  }
+
+  .formInput,
+  .formTextarea{
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 14px;
+  }
+
+  .buttonSubmit{
+    padding: 15px 18px;
+    font-size: 15px;
+  }
 }
 
-/* Pause saat hover */
-.paused {
-  animation-play-state: paused;
+/* HP */
+@media (max-width: 520px){
+  .sectionAspiration{
+    padding: 56px 0 86px 0;
+  }
+
+  .titleAspiration{
+    line-height: 1.02;
+    margin-bottom: 14px;
+  }
+
+  .textAspiration{
+    margin-bottom: 20px;
+  }
+
+  .aspirationForm{
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .formTextarea{
+    min-height: 200px;
+  }
+}
+/* ===========================
+   MOBILE FIX (iPhone 14 Pro Max dkk)
+   tempel PALING BAWAH file
+   =========================== */
+
+/* anti overflow global khusus page ini */
+:global(html, body) {
+  overflow-x: hidden;
+}
+
+@media (max-width: 520px) {
+  /* bikin section aspirasi benar2 full layar & gak kepotong */
+  .sectionAspiration {
+    padding: 46px 0 72px 0 !important;
+  }
+
+  /* paksa container grid jadi 1 kolom dan full */
+  .aspirationContainer {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+  }
+
+  .aspirationColumnLeft {
+    max-width: 100% !important;
+  }
+
+
+  .titleAspiration {
+    font-size: 38px !important;
+    line-height: 1.04 !important;
+  }
+
+  .textAspiration {
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+    margin-bottom: 16px !important;
+    max-width: 100% !important;
+  }
+
+  /* tombol selengkapnya biar gak kegedean dan rapi */
+  .sectionAspiration .buttonYellow {
+    width: fit-content;
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+
+  /* form: full width + radius lebih kecil biar gak makan ruang */
+  .aspirationForm {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .formInput,
+  .formTextarea {
+    border-radius: 12px !important;
+    padding: 12px 12px !important;
+    font-size: 14px !important;
+    margin-bottom: 10px !important;
+    
+  }
+
+  .formTextarea {
+    min-height: 150px !important;
+  }
+
+  .buttonSubmit {
+    padding: 14px 16px !important;
+    font-size: 15px !important;
+  }
+}
+
+
+/* ===========================
+   NEWS (tab + card harus rapih)
+   =========================== */
+.sectionNews{
+  background:var(--bg-panel);
+  padding:clamp(70px, 8vw, 110px) 0;
+}
+
+.newsContainer{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 clamp(16px, 4vw, 48px);
+}
+
+.newsHeader{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:22px;
+}
+
+.titleNews{
+  font-family:var(--font-heading);
+  font-weight:900;
+  font-size:clamp(34px, 4vw, 56px);
+  margin:0;
+  color:var(--primary-blue);
+}
+
+.newsTabs{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;              /* penting agar tidak overflow */
+  justify-content:flex-end;
+}
+
+.newsTab{
+  padding:10px 16px;
+  border-radius:999px;
+  background:rgba(0,0,0,.06);
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  transition:all .18s ease;
+  white-space:nowrap;
+}
+.newsTab:hover{ background:rgba(0,50,134,.10); }
+.tabActive{ background:rgba(0,50,134,.14); color:var(--primary-blue); }
+
+.cardHoverLift{ transition:transform .2s ease, box-shadow .2s ease; }
+.cardHoverLift:hover{ transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+
+.featuredNewsCard{
+  display:grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap:16px;
+  background:rgba(255,255,255,.92);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:var(--shadow-soft);
+  margin-bottom:18px;
+}
+
+.featuredNewsImage{
+  min-height:280px;
+  overflow:hidden;
+}
+
+.newsImage{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.featuredNewsContent{
+  padding:clamp(16px, 2vw, 24px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
+}
+
+.newsTag{
+  display:inline-flex;
+  width:fit-content;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,183,3,.18);
+  color:#7a5200;
+  font-weight:900;
+  font-size:12px;
+}
+
+.newsTitleLarge{
+  margin:0;
+  font-family:var(--font-heading);
+  font-size:clamp(20px, 2.2vw, 28px);
+  line-height:1.28;
+  color:#0c1a38;
+}
+
+.newsTitleSmall{
+  margin:0;
+  font-family:var(--font-heading);
+  font-size:15px;
+  line-height:1.45;
+  color:#0c1a38;
+}
+
+.newsDate{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:rgba(0,0,0,.62);
+  font-size:13px;
+  font-weight:700;
+}
+
+.newsGrid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:14px;
+}
+
+.newsCard{
+  background:rgba(255,255,255,.92);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:var(--shadow-soft);
+}
+
+.newsCardImage{ height:170px; overflow:hidden; }
+
+.newsCardContent{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  justify-content:space-between;
+  min-height:140px;
+}
+
+/* ===========================
+   RESPONSIVE BREAKPOINTS
+   =========================== */
+
+/* Laptop */
+@media (max-width: 1100px){
+  .containerAbout{ grid-template-columns: 0.9fr; 
+  align-self: center;
+  }
+  .aboutColumnRight{ justify-content:flex-start; }
+  .aboutImageWrap{ width:min(760px, 100%); border-radius:70px 70px 70px 0; }
+  .servicescontainer{ grid-template-columns: 0.8fr;}
+  .servicesCardsContainer{ grid-template-columns: 0.8fr;  }
+  .newsGrid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .featuredNewsCard{ grid-template-columns: 1fr; }
+  .featuredNewsImage{ min-height:240px; }
+}
+
+/* Tablet */
+@media (max-width: 820px){
+  .heroSvgWrapper{ transform:translateY(24%); }
+  .section {min-height: 100px}
+  .servicesCardsContainer{ 
+    grid-template-columns: 0.8fr; 
+    align-self:flex-end;
+    align-content: center;
+  }
+
+  .servicesCardsContainer .cardService:nth-child(1),
+  .servicesCardsContainer .cardService:nth-child(2),
+  .servicesCardsContainer .cardService:nth-child(3){
+    border-radius:32px; /* biar konsisten di tablet */
+  }
+  .cardService{ min-height: 100px; }
+
+  .aspirationContainer{ grid-template-columns: 0.87fr; align-items: center;}
+  .aspirationForm{ border-radius:20px; }
+
+  .newsHeader{ flex-direction:column; align-items:flex-start; gap:12px; }
+  .newsTabs{ justify-content:flex-start; }
+}
+
+/* Mobile */
+@media (max-width: 520px){
+  .container {border-radius:44px 44px 44px 0; border-width:3px;}
+  .heroSvgWrapper{ transform:translateY(20%); }
+
+  .decorationBoxBlue{ width:54px; height:18px; }
+  .decorationBoxYellow{ width:38px; height:18px; }
+  .decorationBoxGray{ width:20px; height:18px; }
+
+  .aboutImageWrap{ border-radius:44px 44px 44px 0; border-width:3px; }
+  .sectionAspiration {
+    width: 100%;
+    height: 700px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+    grid-template-columns: 0.5fr;
+    align-self: center;
+  }
+  .aspirationContainer{ 
+    display: flex;
+    flex-direction: column;
+    width:329px; 
+    height:750px;
+    right: auto;
+    left: auto;
+    align-self: center;
+    align-items: center;
+  }
+  .aspirationForm{
+    grid-template-columns: 0.87fr;
+    align-items: center;
+  }
+  
+  .bookPopup{ bottom:-14px; }
+  .newsContainer{width: 380px;}
+  .newsImage {
+    height:300px;
+    min-width: 200px;
+    width: 380px
+  }
+  .newsGrid{ 
+    grid-template-columns: 0.89fr;
+    align-self: center;
+    align-items: baseline; 
+  }
+  .newsCardImage{ height:100px; width: 380px;}
+
+  .buttonBuy{ width:100%; max-width:340px; }
+}
+/* ===== VIDEO COVER (ABOUT RIGHT) ===== */
+.videoCoverBtn{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.videoCoverOverlay{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.08) 0%,
+    rgba(0,0,0,.22) 55%,
+    rgba(0,0,0,.28) 100%
+  );
+  pointer-events: none;
+}
+
+.videoPlayBtn{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(56px, 8vw, 84px);
+  height: clamp(56px, 8vw, 84px);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(255,255,255,.92);
+  border: 3px solid rgba(255,183,3,.85);
+  box-shadow: 0 18px 40px rgba(0,0,0,.25);
+
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 900;
+  color: #0b2f6b;
+
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.videoCoverBtn:hover .videoPlayBtn{
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 24px 55px rgba(0,0,0,.32);
+}
+
+/* Iframe wrap mengikuti bentuk aboutImageWrap (aspect-ratio aman) */
+.videoFrameWrap{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  background: #000;
+}
+
+.videoFrame{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }

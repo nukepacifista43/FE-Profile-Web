@@ -1,34 +1,51 @@
-import Section from "../../../components/layout/Section";
-import Container from "../../../components/layout/Container";
+// src/pages/Home/Sections/AspirasiSection.jsx
+import React from "react";
+import { Link } from "react-router-dom";
+import styles from "../Home.module.css";
 
-export default function AspirasiSection() {
+export default function AspirasiSection({ sectionRefs, isVisible }) {
   return (
-    <Section className="relative bg-[#003286] text-white py-24">
-      <div
-        className="absolute inset-0"
-        style={{ clipPath: "polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%)" }}
-      />
-      <Container className="relative grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        {/* Left */}
-        <div>
-          <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">Dengar, Catat, Perjuangkan</h2>
-          <p className="mt-4 text-lg opacity-90">Tulis aspirasi Anda hari ini.</p>
+    <section
+      id="aspiration"
+      ref={(el) => (sectionRefs.current.aspiration = el)}
+      className={[
+        styles.section,
+        styles.sectionAspiration,
+        styles.sectionContainer,
+        isVisible.aspiration ? styles.sectionVisible : "",
+      ].join(" ")}
+    >
+      <div className={styles.aspirationPattern} />
 
-          <button className="mt-8 bg-[#FFB703] text-black font-bold px-8 py-3 rounded-lg transition hover:scale-105">
-            Selengkapnya
-          </button>
-        </div>
+      <div className={styles.container}>
+        <div className={styles.aspirationContainer}>
+          <div className={styles.aspirationColumnLeft}>
+            <h2 className={styles.titleAspiration}>
+              Dengar, <br />
+              <span className={styles.titleHighlightYellow}>Catat,</span>
+              <br />
+              <span className={styles.titleBold}>Perjuangkan</span>
+            </h2>
 
-        {/* Right - Form */}
-        <div className="space-y-4">
-          <input className="w-full rounded-lg px-5 py-4 text-black outline-none" type="email" placeholder="Ketikan Email Anda" />
-          <input className="w-full rounded-lg px-5 py-4 text-black outline-none" type="text" placeholder="Judul Aspirasi" />
-          <textarea className="w-full rounded-lg px-5 py-4 text-black outline-none h-32 resize-none" placeholder="Sampaikan Aspirasi anda" />
-          <button className="w-full rounded-lg px-5 py-4 bg-[#305891] border border-[#5a8bc9] font-semibold underline transition hover:bg-[#4a7ec2]">
-            Kirim aspirasi
-          </button>
+            <p className={styles.textAspiration}>Tulis aspirasi Anda hari ini. Suara Anda penting untuk kemajuan bersama.</p>
+
+            <Link to="/aspirasi" className={`${styles.button} ${styles.buttonYellow}`}>
+              Selengkapnya →
+            </Link>
+          </div>
+
+          <form className={styles.aspirationForm}>
+            <input className={styles.formInput} type="Name" placeholder="Ketikan Nama Anda" />
+            <input className={styles.formInput} type="email" placeholder="Ketikan Email Anda" />
+            <input className={styles.formInput} type="Asal Kota" placeholder="Ketikan Asal Kota Anda" />
+            <input className={styles.formInput} type="text" placeholder="Judul Aspirasi" />
+            <textarea className={styles.formTextarea} placeholder="Sampaikan Aspirasi anda" />
+            <button type="button" className={`${styles.button} ${styles.buttonSubmit}`}>
+              Kirim Aspirasi
+            </button>
+          </form>
         </div>
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 }

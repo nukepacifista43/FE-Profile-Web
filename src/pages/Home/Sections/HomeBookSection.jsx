@@ -14,15 +14,15 @@ export default function HomeBookSection({
       id="books"
       ref={(el) => (sectionRefs.current.books = el)}
       className={[
-        styles.section,
+        styles.homesection,
         styles.sectionBooks,
-        styles.sectionContainer,
+        // styles.sectionContainer,
         isVisible.books ? styles.sectionVisible : "",
       ].join(" ")}
     >
       <div className={styles.booksPattern} />
 
-      <div className={styles.container}>
+      <div className={styles.bookscontainer}>
         <div className={styles.booksHeader}>
           <div>
             <div className={styles.decorationBoxes}>

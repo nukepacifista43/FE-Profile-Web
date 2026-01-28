@@ -12,7 +12,7 @@ function App() {
     <Layout>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/profil" element={<Profil />} />
+        {/* <Route path="/profil" element={<Profil />} /> */}
         {/* <Route path="/aspirasi" element={<Aspirasi />} />
         <Route path="/kegiatandpr" element={<KegiatanDPR />} />
         <Route path="/publikasi" element={<Publikasi />} /> */}

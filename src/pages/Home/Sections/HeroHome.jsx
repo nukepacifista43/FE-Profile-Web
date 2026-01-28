@@ -4,7 +4,7 @@ import styles from "../Home.module.css";
 
 export default function HeroHome() {
   return (
-    <section className={`${styles.section} ${styles.heroSection}`}>
+    <section className={`${styles.homesection} ${styles.heroSection}`}>
       <div className={styles.heroContainer}>
         <img
           src="/images/hero-hinca-bg.jpeg"

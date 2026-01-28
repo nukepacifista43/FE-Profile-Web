@@ -8,15 +8,13 @@ export default function QuickServices({ sectionRefs, isVisible, services }) {
       id="services"
       ref={(el) => (sectionRefs.current.services = el)}
       className={[
-        styles.section,
+        styles.homesection,
         styles.sectionServices,
-        styles.sectionContainer,
+        // styles.sectionContainer,
         isVisible.services ? styles.sectionVisible : "",
       ].join(" ")}
     >
-      <img src="/images/indo-map.png" alt="Map" className={styles.servicesMapBackground} />
-
-      <div className={styles.container}>
+      <div className={styles.homecontainer}>
         <div className={styles.servicesHeader}>
           <div>
             <div className={styles.decorationBoxes}>

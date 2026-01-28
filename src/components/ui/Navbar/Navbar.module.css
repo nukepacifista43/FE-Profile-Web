@@ -297,7 +297,15 @@
     display: inline-flex;
   }
 }
+@media (max-width: 520px){
+  .menu {
+    display: none;
+  }
+  .burger {
+    display: inline-flex;
 
+  }
+}
 /* iOS safe-area */
 @supports (padding: max(0px)) {
   .navbar {

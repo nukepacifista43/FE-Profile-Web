@@ -8,9 +8,8 @@ export default function NewsSection({ sectionRefs, isVisible, newsTabs, activeTa
       id="news"
       ref={(el) => (sectionRefs.current.news = el)}
       className={[
-        styles.section,
+        styles.homesection,
         styles.sectionNews,
-        styles.sectionContainer,
         isVisible.news ? styles.sectionVisible : "",
       ].join(" ")}
     >

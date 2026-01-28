@@ -1,7 +1,7 @@
 // src/pages/KegiatanDPR/KegiatanDPR.jsx
 import React, { useMemo, useState, useEffect, useCallback } from "react";
 import styles from "./KegiatanDPR.module.css";
-import HeroWave from "../../components/ui/HeroWave/HeroWave";
+import HeroWave from "../../components/Reuseable/HeroWave/HeroWave";
 
 /* =========================================================
    MOCK DATA (Fokus: Komisi III & Badan Anggaran)

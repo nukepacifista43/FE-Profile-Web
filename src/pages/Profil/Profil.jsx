@@ -1,7 +1,7 @@
 // src/pages/Profil.jsx
 import React, { useMemo, useRef, useState } from "react";
 import styles from "./Profil.module.css";
-import HeroWave from "../../components/ui/HeroWave/HeroWave";
+import HeroWave from "../../components/Reuseable/HeroWave/HeroWave";
 
 // ✅ Hero kamu sudah benar, tetap pakai ini
 import { profilStyles } from "./profilStyles";

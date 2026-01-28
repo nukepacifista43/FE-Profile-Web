@@ -15,13 +15,19 @@ export default function AboutHome({
       id="about"
       ref={(el) => (sectionRefs.current.about = el)}
       className={[
-        styles.section,
+        styles.homesection,
         styles.sectionAbout,
-        styles.sectionContainer,
+        // styles.sectionContainer,
         isVisible.about ? styles.sectionVisible : "",
       ].join(" ")}
     >
-      <div className={styles.container}>
+      <img src="./images/indo-map.png" style={{
+        width: '100%',
+        marginTop:'0px',
+        marginBottom: '0px'
+        }}
+      />
+      <div className={styles.homecontainer}>
         <div className={styles.containerAbout}>
           <div className={styles.aboutColumnLeft}>
             <div className={styles.decorationBoxes}>

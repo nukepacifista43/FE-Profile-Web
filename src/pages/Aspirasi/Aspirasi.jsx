@@ -1,7 +1,7 @@
 // src/pages/Aspirasi.jsx
 import React, { useEffect, useMemo, useState } from "react";
 import styles from "./Aspirasi.module.css";
-import HeroWave from "../../components/ui/HeroWave/HeroWave";
+import HeroWave from "../../components/Reuseable/HeroWave/HeroWave";
 
 export default function Aspirasi() {
   // =============================

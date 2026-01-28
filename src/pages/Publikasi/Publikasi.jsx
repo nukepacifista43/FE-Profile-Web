@@ -1,7 +1,7 @@
 // src/pages/Publikasi.jsx
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./Publikasi.module.css";
-import HeroWave from "../../components/ui/HeroWave/HeroWave";
+import HeroWave from "../../components/Reuseable/HeroWave/HeroWave";
 
 /**
  * PUBLIKASI OPSI II (PURE PAGE)

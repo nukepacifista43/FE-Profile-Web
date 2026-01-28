@@ -7,15 +7,15 @@
 
 body {
   margin: 0; /* PENTING: Menghilangkan margin putih di pinggir */
-  /* min-width: 400px; */
-  /* min-height: 100vh;
+  min-width: 400px;
+  min-height: 100vh;
   max-width: 100%;
-  overflow-x: hidden; */
+  overflow-x: hidden;
 }
 
 html {
   scroll-behavior: smooth; /* Agar saat klik menu, scrollnya halus */
-  /* max-width: 100%;
-  overflow-x: hidden; */
+  max-width: 100%;
+  overflow-x: hidden;
 }
 

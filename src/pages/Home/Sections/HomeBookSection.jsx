@@ -23,7 +23,7 @@ export default function HomeBookSection({
       <div className={styles.booksPattern} />
 
       <div className={styles.bookscontainer}>
-        <div className={styles.booksHeader}>
+        <div className={`${styles.booksHeader} ${styles.luxFadeUp}`}>
           <div>
             <div className={styles.decorationBoxes}>
               <span

@@ -35,8 +35,12 @@ export default function QuickServices({ sectionRefs, isVisible, services }) {
         </div>
 
         <div className={styles.servicesCardsContainer}>
-          {services.map((card) => (
-            <div key={card.title} className={`${styles.cardService} ${styles.cardHoverEffect}`}>
+          {services.map((card, idx) => (
+            <div
+              key={card.title}
+              className={`${styles.cardService} ${styles.cardHoverEffect} ${styles.luxStagger}`}
+              style={{ "--d": `${idx * 120}ms` }}
+            >
               <div className={styles.cardPattern} />
               <div className={styles.cardIconContainer}>
                 <img src={card.icon} alt={card.title} className={styles.cardIcon} />

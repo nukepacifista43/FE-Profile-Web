@@ -21,15 +21,18 @@ export default function AboutHome({
         isVisible.about ? styles.sectionVisible : "",
       ].join(" ")}
     >
-      <img src="./images/indo-map.png" style={{
+      <img 
+        src="./images/indo-map.png" 
+        style={{
         width: '100%',
-        marginTop:'0px',
-        marginBottom: '0px'
+        marginTop: '0px',
+        marginBottom: '0px',
+        display: 'block' //
         }}
       />
       <div className={styles.homecontainer}>
         <div className={styles.containerAbout}>
-          <div className={styles.aboutColumnLeft}>
+          <div className={`${styles.aboutColumnLeft} ${styles.luxFadeUp}`}>
             <div className={styles.decorationBoxes}>
               <span
                 className={`${styles.decorationBox} ${styles.decorationBoxBlue} ${styles.animationDecoBox}`}
@@ -60,7 +63,7 @@ export default function AboutHome({
           </div>
 
           {/* ✅ RIGHT: Cover -> YouTube Play */}
-          <div className={styles.aboutColumnRight}>
+          <div className={`${styles.aboutColumnRight} ${styles.luxFadeUp}`}>
             <div className={styles.aboutImageWrap}>
               {!isVideoPlaying ? (
                 <button

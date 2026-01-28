@@ -23,6 +23,76 @@
 :global(.fade-in){ animation: fadeIn 1s ease both; }
 @keyframes fadeIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
 
+/* ===========================
+   LUX ANIMATIONS (premium feel)
+   =========================== */
+
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth reveal base */
+.luxFadeUp{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .75s ease, transform .75s ease;
+  will-change: opacity, transform;
+}
+.sectionVisible .luxFadeUp{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger helper (pakai CSS var) */
+.luxStagger{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .75s ease, transform .75s ease;
+  transition-delay: var(--d, 0ms);
+}
+.sectionVisible .luxStagger{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Soft floating */
+@keyframes luxFloat { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-8px);} }
+@keyframes luxFloatSoft { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-5px);} }
+
+/* Shimmer line / highlight sweep */
+@keyframes luxShine{
+  0%{ transform:translateX(-120%) skewX(-18deg); opacity:0; }
+  15%{ opacity:.55; }
+  45%{ opacity:.40; }
+  100%{ transform:translateX(140%) skewX(-18deg); opacity:0; }
+}
+
+/* Gradient glow drifting */
+@keyframes luxGlowDrift{
+  0%{ transform: translate3d(-2%, -2%, 0) scale(1); opacity:.55; }
+  50%{ transform: translate3d(2%, 2%, 0) scale(1.06); opacity:.75; }
+  100%{ transform: translate3d(-2%, -2%, 0) scale(1); opacity:.55; }
+}
+
+/* Ken-burns (hero) */
+@keyframes luxKenBurns{
+  0%{ transform: scale(1) translateY(0); }
+  100%{ transform: scale(1.06) translateY(-1.5%); }
+}
+
+/* Premium hover lift */
+.luxHoverLift{
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.luxHoverLift:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 22px 60px rgba(0,0,0,.18);
+}
+
 @keyframes decoWiggle{ 0%,100%{transform:translateY(0); opacity:.9;} 50%{transform:translateY(-6px); opacity:1;} }
 @keyframes marqueeBooks{ 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
 
@@ -176,18 +246,20 @@
 }
 
 .containerAbout{
-  width: 95%;
-  padding:4%;
-  padding-right: 24px;
-  display:flex;
+  width: 100%;           /* Gunakan 100% agar pas dengan layar */
+  max-width: 100vw;      /* Cegah overflow */
+  padding: 40px 20px;    /* Gunakan padding yang konsisten */
+  display: flex;
   flex-direction: row;
-  gap:clamp(22px, 4vw, 52px);
-  background-color:rgb(240, 239, 235) ;
+  gap: clamp(22px, 4vw, 52px);
+  background-image: url(/images/indo-map.png);
+  box-sizing: border-box;
 }
 
 .aboutColumnLeft{ 
   flex: 1;                 /* ✅ kiri ambil 1 bagian */
   min-width: 0;
+  padding-left: 3%;
  }
 
 .titleAbout{
@@ -834,11 +906,42 @@
   gap: 24px; /* Gap diperbesar agar lebih bersih */
 }
 
-.newsCard{
-  background:rgba(255,255,255,.92);
-  border-radius:22px;
-  overflow:hidden;
-  box-shadow:var(--shadow-soft);
+.newsCard {
+  flex: 0 0 calc(33.333% - 16px); /* 3 Berita per baris di desktop */
+  scroll-snap-align: start;
+  min-width: 300px;
+  background: var(--bg-panel);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+/* Tombol Navigasi */
+.navBtnLeft, .navBtnRight {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border: 1px solid #ddd;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--primary-blue);
+  transition: 0.3s;
+}
+
+.navBtnLeft { left: -20px; }
+.navBtnRight { right: -20px; }
+
+.navBtnLeft:hover, .navBtnRight:hover {
+  background: var(--secondary-yellow);
+  color: white;
 }
 
 .newsCardImage{ height:170px; overflow:hidden; }
@@ -852,7 +955,27 @@
   justify-content:space-between;
   min-height:140px;
 }
+.sliderWrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
 
+/* Container Scroll Horizontal untuk Desktop */
+.newsGridScroll {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory; /* Biar berhentinya pas di tengah kartu */
+  padding: 10px 5px 30px 5px;
+  scrollbar-width: none; /* Sembunyikan scrollbar di Firefox */
+}
+
+.newsGridScroll::-webkit-scrollbar {
+  display: none; /* Sembunyikan scrollbar di Chrome/Safari */
+}
 /* ===========================
    RESPONSIVE BREAKPOINTS
    =========================== */
@@ -869,11 +992,13 @@
     justify-content: center;
     align-items: center;
   }
-  .aboutColumnLeft{
+  .aboutColumnLeft {
     width: 100%;
-    padding-right: 40px;
-    padding-left: 20px;
-    justify-content: center;
+    padding-right: 0; /* Reset ini agar tidak mendorong ke kanan */
+    padding-left: 0;  /* Reset ini juga */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Tetap di kiri atau center sesuai keinginan */
   }
   .aboutColumnRight{ 
     width: 100%;
@@ -960,6 +1085,7 @@
   .featuredNewsContent {
     padding: 30px 24px; /* Memberi padding yang lega untuk teks berita */
   }
+  
 }
 @media (max-width: 768px) {
   .sectionAspiration {
@@ -978,6 +1104,16 @@
    =========================== */
    /* ===== Aspirasi ===== */
 @media (max-width: 520px) {
+  /*About Section*/
+  .containerAbout {
+    padding: 30px 15px; /* Lebih ramping untuk layar kecil */
+  }
+  .aboutImageWrap {
+    border-radius: 40px 40px 40px 0; /* Perkecil radius di mobile */
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Pastikan aspect ratio aman untuk video */
+  }
+
   /* Pastikan kontainer tidak nempel ke pinggir layar */
   .aspirationContainer {
     display: flex;
@@ -1116,4 +1252,201 @@
     content: '→';
     font-size: 20px;
   }
+}
+
+/* ===== HERO LUX ===== */
+.heroContainer{
+  overflow: hidden;
+}
+
+.imageHeroMain{
+  animation: luxKenBurns 9.5s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.heroSection::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(900px 450px at 18% 18%, rgba(255,183,3,.14), transparent 62%),
+    radial-gradient(900px 520px at 78% 28%, rgba(80,120,177,.16), transparent 64%);
+  pointer-events:none;
+  z-index: 5;
+  animation: luxGlowDrift 9s ease-in-out infinite;
+}
+
+.heroSvgWrapper{
+  filter: drop-shadow(0px 14px 22px rgba(0,50,134,.28));
+}
+
+
+/* ===== ABOUT LUX ===== */
+.sectionAbout::before{
+  content:"";
+  position:absolute;
+  inset:-40px 0 -40px 0;
+  background:
+    radial-gradient(800px 420px at 10% 35%, rgba(0,50,134,.08), transparent 62%),
+    radial-gradient(700px 380px at 85% 55%, rgba(255,183,3,.10), transparent 60%);
+  pointer-events:none;
+  z-index:0;
+  animation: luxGlowDrift 10s ease-in-out infinite;
+}
+
+.containerAbout{
+  position: relative;
+  z-index: 1;
+}
+
+.decorationBoxes .decorationBox:nth-child(1){ animation-delay: 0ms; }
+.decorationBoxes .decorationBox:nth-child(2){ animation-delay: 140ms; }
+.decorationBoxes .decorationBox:nth-child(3){ animation-delay: 280ms; }
+
+.aboutImageWrap::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.22) 18%, transparent 38%);
+  transform: translateX(-120%) skewX(-18deg);
+  opacity: 0;
+}
+
+.aboutImageWrap:hover::after{
+  opacity: 1;
+  animation: luxShine 1.25s ease;
+}
+
+@keyframes luxPulse{
+  0%,100%{ transform: translate(-50%, -50%) scale(1); }
+  50%{ transform: translate(-50%, -50%) scale(1.06); }
+}
+.videoPlayBtn{
+  animation: luxPulse 2.2s ease-in-out infinite;
+}
+
+
+/* ===== SERVICES LUX ===== */
+.cardService{
+  position: relative;
+  overflow: hidden;
+}
+
+.cardService::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:
+    radial-gradient(560px 220px at 20% 10%, rgba(255,183,3,.18), transparent 55%),
+    radial-gradient(520px 240px at 85% 70%, rgba(255,255,255,.10), transparent 60%);
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events:none;
+}
+
+.cardService:hover::after{ opacity: 1; }
+
+.cardIconContainer{
+  animation: luxFloatSoft 3.2s ease-in-out infinite;
+}
+
+
+/* ===== BOOKS LUX ===== */
+.bookCard{
+  transform-style: preserve-3d;
+}
+
+.bookCard::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:10px;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.24) 18%, transparent 38%);
+  transform: translateX(-120%) skewX(-18deg);
+  opacity: 0;
+  pointer-events:none;
+}
+
+.bookCard:hover::after{
+  opacity: 1;
+  animation: luxShine 1.15s ease;
+}
+
+.bookCard:hover{
+  transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+}
+
+
+/* ===== ASPIRATION LUX ===== */
+.aspirationPattern{
+  animation: luxGlowDrift 9.5s ease-in-out infinite;
+}
+
+.aspirationForm{
+  transform: translateY(10px);
+  opacity: 0;
+  transition: opacity .75s ease, transform .75s ease;
+}
+
+.sectionVisible .aspirationForm{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.buttonSubmit{
+  position: relative;
+  overflow: hidden;
+}
+
+.buttonSubmit::after{
+  content:"";
+  position:absolute;
+  top:-30%;
+  bottom:-30%;
+  width: 55%;
+  left:-70%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.35) 22%, transparent 45%);
+  transform: skewX(-18deg);
+  opacity: 0;
+}
+
+.buttonSubmit:hover::after{
+  opacity: 1;
+  animation: luxShine 1.15s ease;
+}
+
+
+/* ===== NEWS LUX ===== */
+.featuredNewsCard{
+  position: relative;
+}
+
+.featuredNewsImage .newsImage{
+  transform: scale(1.02);
+  transition: transform 1.4s ease;
+}
+
+.featuredNewsCard:hover .featuredNewsImage .newsImage{
+  transform: scale(1.08);
+}
+
+.newsCard, .featuredNewsCard{
+  position: relative;
+  overflow: hidden;
+}
+
+.newsCard::after, .featuredNewsCard::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.18) 18%, transparent 38%);
+  transform: translateX(-120%) skewX(-18deg);
+  opacity: 0;
+  pointer-events:none;
+}
+
+.newsCard:hover::after, .featuredNewsCard:hover::after{
+  opacity: 1;
+  animation: luxShine 1.2s ease;
 }

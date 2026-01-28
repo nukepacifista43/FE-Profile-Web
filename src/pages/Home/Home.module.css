@@ -591,17 +591,19 @@
   overflow: hidden;
 
   /* padding adaptif */
-  padding: clamp(30px, 5vw, 100px) 0 clamp(70px, 8vw, 120px) 0;
+  padding: clamp(30px, 5vw, 100px) 0 clamp(120px, 15vw, 180px) 0;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
 }
 
 .aspirationPattern{
-  position:absolute;
-  inset:0;
+  position: absolute;
+  inset: 0;
+  /* Kita naikkan opasitas pendaran agar lebih kontras di atas biru tua */
   background:
-    radial-gradient(700px 320px at 18% 20%, rgba(255,183,3,.14), transparent 80%),
-    radial-gradient(680px 360px at 85% 70%, rgba(255,255,255,.10), transparent 92%);
-  pointer-events:none;
-  opacity:1;
+    radial-gradient(900px 500px at 15% 20%, rgba(255, 183, 3, 0.25), transparent 80%),
+    radial-gradient(800px 400px at 85% 70%, rgba(255, 255, 255, 0.15), transparent 90%);
+  pointer-events: none;
+  z-index: 1; /* Pastikan di atas background tapi di bawah container konten */
 }
 
 /* grid 2 kolom, tapi tetap punya max width */
@@ -610,7 +612,7 @@
   z-index: 2;
   display: grid;
   grid-template-columns: 1fr 1fr; /* Ubah jadi 1fr 1fr agar lebih seimbang */
-  gap: clamp(20px, 5vw, 60px);   /* Perkecil sedikit gap-nya */
+  gap: clamp(25px, 5vw, 60px);   /* Perkecil sedikit gap-nya */
   align-items: center;
   max-width: 1200px;             /* Kecilkan max-width agar lebih terkumpul di tengah */
   margin: 0 auto;
@@ -639,7 +641,7 @@
   line-height: 1.65;
   margin: 0 0 26px 0;
   color: rgba(255,255,255,.92);
-  max-width: 560px;
+  width: 80%;
 }
 
 /* form */
@@ -707,7 +709,7 @@
    NEWS (tab + card harus rapih)
    =========================== */
 .sectionNews {
-  background: var(--bg-panel);
+  background: #Fff;
   padding: clamp(60px, 10vw, 120px) 0; /* Memberi ruang napas atas-bawah */
 }
 
@@ -763,7 +765,7 @@
   display:grid;
   grid-template-columns: 1.25fr 1fr;
   gap:16px;
-  background:rgba(255,255,255,.92);
+  background:var(--bg-panel);
   border-radius:24px;
   overflow:hidden;
   box-shadow:var(--shadow-soft);
@@ -843,6 +845,7 @@
 
 .newsCardContent{
   padding:16px;
+  background: var(--bg-panel);
   display:flex;
   flex-direction:column;
   gap:10px;
@@ -892,6 +895,13 @@
   }
 
   /* ===== ASPIRASI ===== */
+  .sectionAspiration {
+    /* Menambah padding bawah agar form aman dari potongan segitiga */
+    padding-bottom: clamp(150px, 25vw, 200px); 
+    
+    /* Membuat sudut segitiga lebih landai (92% bukan 85%) agar lebih luas */
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 50% 100%, 0 92%);
+  }
   .aspirationContainer {
     grid-template-columns: 1fr; /* Tumpuk ke bawah */
     text-align: center; /* Teks ke tengah agar lebih rapi */
@@ -951,7 +961,18 @@
     padding: 30px 24px; /* Memberi padding yang lega untuk teks berita */
   }
 }
-
+@media (max-width: 768px) {
+  .sectionAspiration {
+    /* Di mobile, kemiringan dibuat lebih landai agar form punya ruang */
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 50% 100%, 0 92%);
+    padding-bottom: 120px;
+  }
+  
+  .aspirationForm {
+    width: 90% !important;
+    padding: 20px !important;
+  }
+}
 /* ===========================
    MOBILE RESPONSIVE (MAX-WIDTH: 520px)
    =========================== */

@@ -18,15 +18,14 @@ const Img = ({ src, alt, className }) => (
 export default function ProfilSidebar({ ovalImage, eduData, orgData }) {
   return (
     <>
-      {/* Profil singkat */}
-      <div className={styles.profilCardBlue}>
+      <div data-anim className={`${styles.profilCardBlue} ${styles.profilReveal} ${styles.profilCardLift}`} style={{ ["--d"]: "0ms" }}>
         <div className={styles.profilCardHeader}>
           <h3 className={styles.profilCardTitle}>PROFIL SINGKAT</h3>
           <span className={styles.profilRedLine} aria-hidden="true" />
         </div>
 
         <div className={styles.profilOvalWrap}>
-          <Img src={ovalImage} alt="Foto Hinca" className={styles.profilOval} />
+          <Img src={ovalImage} alt="Foto Hinca" className={`${styles.profilOval} ${styles.profilImgFloat}`} />
         </div>
 
         <p className={styles.profilText}>
@@ -38,8 +37,7 @@ export default function ProfilSidebar({ ovalImage, eduData, orgData }) {
         </p>
       </div>
 
-      {/* Pendidikan */}
-      <div className={styles.profilCardBlue}>
+      <div data-anim className={`${styles.profilCardBlue} ${styles.profilReveal} ${styles.profilCardLift}`} style={{ ["--d"]: "80ms" }}>
         <div className={styles.profilCardHeader}>
           <h3 className={styles.profilCardTitle}>PENDIDIKAN</h3>
           <span className={styles.profilWhiteLine} aria-hidden="true" />
@@ -47,7 +45,11 @@ export default function ProfilSidebar({ ovalImage, eduData, orgData }) {
 
         <div className={styles.profilEduList}>
           {eduData.map((it, idx) => (
-            <div key={idx} className={styles.profilEduItem}>
+            <div
+              key={idx}
+              className={`${styles.profilEduItem} ${styles.profilItemLift}`}
+              style={{ ["--d"]: `${idx * 70}ms` }}
+            >
               <div className={styles.profilEduText}>
                 <div className={styles.profilEduTop}>
                   <div className={styles.profilEduDegree}>{it.title}</div>
@@ -62,8 +64,7 @@ export default function ProfilSidebar({ ovalImage, eduData, orgData }) {
         </div>
       </div>
 
-      {/* Organisasi */}
-      <div className={styles.profilCardBlue}>
+      <div data-anim className={`${styles.profilCardBlue} ${styles.profilReveal} ${styles.profilCardLift}`} style={{ ["--d"]: "140ms" }}>
         <div className={styles.profilCardHeader}>
           <h3 className={styles.profilCardTitle}>ORGANISASI</h3>
           <span className={styles.profilRedLine} aria-hidden="true" />
@@ -71,7 +72,11 @@ export default function ProfilSidebar({ ovalImage, eduData, orgData }) {
 
         <div className={styles.profilOrgList}>
           {orgData.map((it, idx) => (
-            <div key={idx} className={styles.profilOrgItem}>
+            <div
+              key={idx}
+              className={`${styles.profilOrgItem} ${styles.profilItemLift}`}
+              style={{ ["--d"]: `${idx * 70}ms` }}
+            >
               <img className={styles.profilOrgLogo} src={it.logo} alt="Logo organisasi" loading="lazy" />
               <div className={styles.profilOrgText}>{it.text}</div>
             </div>

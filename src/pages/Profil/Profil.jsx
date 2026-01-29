@@ -1,5 +1,5 @@
 // src/pages/Profil.jsx
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import styles from "./Profil.module.css";
 import ProfilHero from "./Sections/ProfilHero";
 import ProfilPhotoStrip from "./Sections/ProfilPhotoStrip";
@@ -7,10 +7,36 @@ import ProfilSidebar from "./Sections/ProfilSidebar";
 import ProfilCareerTimeline from "./Sections/ProfilCareerTimeline";
 import ProfilDprSection from "./Sections/ProfilDprSection";
 import ProfilPojok from "./Sections/ProfilPojok";
-// TAMBAHAN: Import HiShare di sini agar tidak error
-import { HiH1, HiShare } from "react-icons/hi2"; 
+import { HiShare } from "react-icons/hi2";
 
 export default function Profil() {
+  // REVEAL ON SCROLL: cari semua elemen yang punya data-anim, lalu toggle class inView
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll("[data-anim]"));
+    if (!els.length) return;
+
+    // fallback kalau browser lama
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add(styles.profilInView));
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add(styles.profilInView);
+            io.unobserve(e.target); // sekali muncul aja (lebih “premium”, ga kedip-kedip)
+          }
+        });
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -10% 0px" }
+    );
+
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   const ASSETS = useMemo(
     () => ({
       strip: ["/images/Hinca1.JPG", "/images/Hinca2.JPG", "/images/Hinca3.JPG"],
@@ -44,24 +70,9 @@ export default function Profil() {
 
   const eduData = useMemo(
     () => [
-      {
-        title: "Sarjana Hukum",
-        inst: "Universitas HKBP Nommensen",
-        year: "1983–1987",
-        logo: ASSETS.edu.nommensen,
-      },
-      {
-        title: "Magister Hukum Tata Negara",
-        inst: "Universitas Padjadjaran",
-        year: "1990–1992",
-        logo: ASSETS.edu.unpad,
-      },
-      {
-        title: "Doktor Hukum Tata Negara",
-        inst: "Universitas Pelita Harapan",
-        year: "2008–2011",
-        logo: ASSETS.edu.uph,
-      },
+      { title: "Sarjana Hukum", inst: "Universitas HKBP Nommensen", year: "1983–1987", logo: ASSETS.edu.nommensen },
+      { title: "Magister Hukum Tata Negara", inst: "Universitas Padjadjaran", year: "1990–1992", logo: ASSETS.edu.unpad },
+      { title: "Doktor Hukum Tata Negara", inst: "Universitas Pelita Harapan", year: "2008–2011", logo: ASSETS.edu.uph },
     ],
     [ASSETS]
   );
@@ -79,62 +90,14 @@ export default function Profil() {
 
   const careerData = useMemo(
     () => [
-      {
-        side: "right",
-        year: "1992–1993",
-        role: "Asisten Dosen",
-        place: "Fakultas Hukum Universitas HKBP Nommensen, Kota Medan.",
-        logo: ASSETS.career.nommensen,
-      },
-      {
-        side: "left",
-        year: "1993–1999",
-        role: "Dosen",
-        place: "Fakultas Hukum Universitas Katolik Indonesia Atma Jaya, Jakarta.",
-        logo: ASSETS.career.atmajaya,
-      },
-      {
-        side: "right",
-        year: "1999–2002",
-        role: "Ombudsperson",
-        place: "Media Law Ombudsperson (Internews Indonesia), Jakarta.",
-        logo: ASSETS.career.ombud,
-      },
-      {
-        side: "left",
-        year: "1999–2010",
-        role: "TV Host",
-        place: "Host dalam beberapa program di TVRI.",
-        logo: ASSETS.career.tvri,
-      },
-      {
-        side: "right",
-        year: "2000–2003",
-        role: "Staf Ahli",
-        place: "Komisi II Bidang Hukum — Dewan Pers Indonesia.",
-        logo: ASSETS.career.pers,
-      },
-      {
-        side: "left",
-        year: "2000–2006",
-        role: "Direktur",
-        place: "Indonesia Media Law and Policy Centre, Jakarta.",
-        logo: ASSETS.career.imlpc,
-      },
-      {
-        side: "right",
-        year: "2003",
-        role: "Founder",
-        place: "LQQ Media Law Offices",
-        logo: ASSETS.career.lqq,
-      },
-      {
-        side: "left",
-        year: "2005–sekarang",
-        role: "Founder & Direktur",
-        place: "Indonesia Lex Sportiva Instituta",
-        logo: ASSETS.career.sportiva,
-      },
+      { side: "right", year: "1992–1993", role: "Asisten Dosen", place: "Fakultas Hukum Universitas HKBP Nommensen, Kota Medan.", logo: ASSETS.career.nommensen },
+      { side: "left", year: "1993–1999", role: "Dosen", place: "Fakultas Hukum Universitas Katolik Indonesia Atma Jaya, Jakarta.", logo: ASSETS.career.atmajaya },
+      { side: "right", year: "1999–2002", role: "Ombudsperson", place: "Media Law Ombudsperson (Internews Indonesia), Jakarta.", logo: ASSETS.career.ombud },
+      { side: "left", year: "1999–2010", role: "TV Host", place: "Host dalam beberapa program di TVRI.", logo: ASSETS.career.tvri },
+      { side: "right", year: "2000–2003", role: "Staf Ahli", place: "Komisi II Bidang Hukum — Dewan Pers Indonesia.", logo: ASSETS.career.pers },
+      { side: "left", year: "2000–2006", role: "Direktur", place: "Indonesia Media Law and Policy Centre, Jakarta.", logo: ASSETS.career.imlpc },
+      { side: "right", year: "2003", role: "Founder", place: "LQQ Media Law Offices", logo: ASSETS.career.lqq },
+      { side: "left", year: "2005–sekarang", role: "Founder & Direktur", place: "Indonesia Lex Sportiva Instituta", logo: ASSETS.career.sportiva },
     ],
     [ASSETS]
   );
@@ -183,12 +146,10 @@ export default function Profil() {
 
   const handleShare = () => {
     if (navigator.share) {
-      navigator.share({
-        title: 'Profil Hinca Pandjaitan',
-        url: window.location.href,
-      }).catch(console.error);
+      navigator
+        .share({ title: "Profil Hinca Pandjaitan", url: window.location.href })
+        .catch(console.error);
     } else {
-      // Fallback jika browser tidak support native share (seperti Chrome Desktop)
       alert("Salin link ini untuk membagikan: " + window.location.href);
     }
   };
@@ -196,54 +157,59 @@ export default function Profil() {
   return (
     <div className={styles.profilPage}>
       <ProfilHero />
-      
+
       <main className={styles.profilMainWrap}>
         <div className={styles.profilPatternBg} aria-hidden="true" />
-        
-        <ProfilPhotoStrip stripImages={ASSETS.strip} />
 
-        {/* --- BAGIAN BARU: JUDUL & TOMBOL SHARE --- */}
-        <div className={styles.profilHeaderContainer}> 
-          <div className={styles.profilHeaderRow}>
-            <div>
-              <div className={styles.profilDecoBoxContainer}>
-                <div className={`${styles.decoBox} ${styles.boxBlue}`} />
-                <div className={`${styles.decoBox} ${styles.boxYellow}`} />
-                <div className={`${styles.decoBox} ${styles.boxGray}`} />
+        {/* Reveal */}
+        <div data-anim className={styles.profilReveal} style={{ ["--d"]: "0ms" }}>
+          <ProfilPhotoStrip stripImages={ASSETS.strip} />
+        </div>
+
+        {/* JUDUL + SHARE */}
+        <div data-anim className={styles.profilReveal} style={{ ["--d"]: "80ms" }}>
+          <div className={styles.profilHeaderContainer}>
+            <div className={styles.profilHeaderRow}>
+              <div>
+                <div className={styles.profilDecoBoxContainer}>
+                  <div className={`${styles.decoBox} ${styles.boxBlue}`} />
+                  <div className={`${styles.decoBox} ${styles.boxYellow}`} />
+                  <div className={`${styles.decoBox} ${styles.boxGray}`} />
+                </div>
+                <h1 className={styles.profilPageTitle}>TENTANG HINCA</h1>
               </div>
-              <h1 className={styles.profilPageTitle}>TENTANG HINCA</h1>
-            </div>
 
-            <button 
-              className={styles.profilShareLink} 
-              onClick={handleShare}
-              style={{ background: 'none', border: 'none', cursor: 'pointer' }}
-            >
-              BAGIKAN <HiShare size={24} />
-            </button>
+              <button
+                className={`${styles.profilShareLink} ${styles.profilBtnGlow}`}
+                onClick={handleShare}
+                style={{ background: "none", border: "none", cursor: "pointer" }}
+              >
+                BAGIKAN <HiShare size={24} />
+              </button>
+            </div>
           </div>
         </div>
-        
+
+        {/* GRID UTAMA */}
         <section className={styles.profilGrid}>
-          <aside className={styles.profilLeftCol}>
-            <ProfilSidebar 
-              ovalImage={ASSETS.oval}
-              eduData={eduData}
-              orgData={orgData}
-            />
+          <aside data-anim className={`${styles.profilLeftCol} ${styles.profilReveal}`} style={{ ["--d"]: "120ms" }}>
+            <ProfilSidebar ovalImage={ASSETS.oval} eduData={eduData} orgData={orgData} />
           </aside>
-          
-          <ProfilCareerTimeline careerData={careerData} />
+
+          <div data-anim className={`${styles.profilReveal} ${styles.profilRightCol}`} style={{ ["--d"]: "160ms" }}>
+            <ProfilCareerTimeline careerData={careerData} />
+          </div>
         </section>
-        
-        <ProfilDprSection 
-          backgroundImage={ASSETS.dprBg}
-          dprCards={dprCards}
-        />
-        
-        <ProfilPojok 
-          pojokData={pojokData}
-        />
+
+        {/* DPR */}
+        <div data-anim className={styles.profilReveal} style={{ ["--d"]: "120ms" }}>
+          <ProfilDprSection backgroundImage={ASSETS.dprBg} dprCards={dprCards} />
+        </div>
+
+        {/* POJOK */}
+        <div data-anim className={styles.profilReveal} style={{ ["--d"]: "120ms" }}>
+          <ProfilPojok pojokData={pojokData} batikDivider={ASSETS.batikDivider} />
+        </div>
       </main>
     </div>
   );

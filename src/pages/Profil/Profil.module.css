@@ -74,7 +74,7 @@
   width: min(520px, 42vw);
   height: auto;
   display: block;
-  transform: translateY(clamp(36px, 6vh, 110px));
+  transform: translateY(clamp(90px, 6vh, 220px));
   filter: drop-shadow(0 22px 44px rgba(0, 0, 0, 0.16));
 }
 
@@ -277,7 +277,12 @@
   }
 }
 /* ================= Judul dan Bagikan ================= */
-
+.decorationBoxes{ display:flex; gap:10px; margin-bottom:18px; }
+.decorationBox{ border-radius:3px; box-shadow:0 10px 20px rgba(0,0,0,.08); }
+.decorationBoxBlue{ width:64px; height:22px; background:var(--primary-blue); }
+.decorationBoxYellow{ width:44px; height:22px; background:var(--secondary-yellow); }
+.decorationBoxGray{ width:24px; height:22px; background:var(--deco-gray); }
+.animationDecoBox{ animation:decoWiggle 2.6s ease-in-out infinite; }
 .profilHeaderContainer {
   /* Gunakan max-width agar tidak terlalu melar di monitor ultra-wide */
   max-width: 1200px; 

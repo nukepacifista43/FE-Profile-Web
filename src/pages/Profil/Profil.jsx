@@ -171,10 +171,16 @@ export default function Profil() {
           <div className={styles.profilHeaderContainer}>
             <div className={styles.profilHeaderRow}>
               <div>
-                <div className={styles.profilDecoBoxContainer}>
-                  <div className={`${styles.decoBox} ${styles.boxBlue}`} />
-                  <div className={`${styles.decoBox} ${styles.boxYellow}`} />
-                  <div className={`${styles.decoBox} ${styles.boxGray}`} />
+                <div className={styles.decorationBoxes}>
+                  <span
+                    className={`${styles.decorationBox} ${styles.decorationBoxBlue} ${styles.animationDecoBox}`}
+                  />
+                  <span
+                    className={`${styles.decorationBox} ${styles.decorationBoxYellow} ${styles.animationDecoBox}`}
+                  />
+                  <span
+                    className={`${styles.decorationBox} ${styles.decorationBoxGray} ${styles.animationDecoBox}`}
+                  />
                 </div>
                 <h1 className={styles.profilPageTitle}>TENTANG HINCA</h1>
               </div>

@@ -78,16 +78,15 @@ export default function AboutHome({
           >
             {/* Decoration Boxes dengan animasi memanjang */}
             <div className={styles.decorationBoxes}>
-              {[styles.decorationBoxBlue, styles.decorationBoxYellow, styles.decorationBoxGray].map((boxStyle, i) => (
-                <motion.span
-                  key={i}
-                  variants={{
-                    hidden: { width: 0 },
-                    visible: { width: "24px", transition: { duration: 0.5 } } // Sesuaikan ukuran box di CSS
-                  }}
-                  className={`${styles.decorationBox} ${boxStyle}`}
-                />
-              ))}
+              <span
+                className={`${styles.decorationBox} ${styles.decorationBoxBlue} ${styles.animationDecoBox}`}
+              />
+              <span
+                className={`${styles.decorationBox} ${styles.decorationBoxYellow} ${styles.animationDecoBox}`}
+              />
+              <span
+                className={`${styles.decorationBox} ${styles.decorationBoxGray} ${styles.animationDecoBox}`}
+              />
             </div>
 
             <motion.h2 className={styles.titleAbout} variants={textItemVariants}>

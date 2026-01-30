@@ -61,7 +61,7 @@
   padding-top: 74px; /* aman untuk navbar fixed */
   overflow: hidden;
   background: linear-gradient(180deg, #e6e8e2 0%, #eaf4ff 100%);
-  height: 55vh;
+  height: 65vh;
   width: 100%;
   display: flex;
   justify-content: center;

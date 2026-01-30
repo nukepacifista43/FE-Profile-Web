@@ -22,7 +22,7 @@ export default function KegiatanHero({
           className={styles.svgWrapper}
           height="560px"
           rotate={180}
-          top={-75}
+          top={-80}
           opacity={0.85}
         />
       </motion.div>

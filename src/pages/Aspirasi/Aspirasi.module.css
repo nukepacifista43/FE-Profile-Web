@@ -46,7 +46,7 @@
   position: relative;
   z-index: 1; /* Pastikan di atas wave */
   max-width: 1200px;
-  margin-top: 60px; /* Menyesuaikan posisi konten di tengah wave */
+  margin-top: 100px; /* Menyesuaikan posisi konten di tengah wave */
   text-align: center;
   width: 100%;
   padding: 0 20px;

@@ -1,4 +1,6 @@
 import React from 'react';
+import "swiper/css";
+import "swiper/css/effect-coverflow";
 import { Routes, Route } from 'react-router-dom'; 
 import Layout from './components/Layout';
 import Home from './pages/Home/Home';

@@ -7,7 +7,52 @@
   background: linear-gradient(180deg, #f9f7f5 0%, #eaf4ff 100%);
   min-height: 100vh;
 }
+/*===========SVG style==================*/
+.svgWrapper {
+  position: absolute;
+  left: 0;
+  top: -40px;              /* posisi wave seperti sekarang */
+  width: 100%;
+  height: 560px;           /* match prop height di JSX */
+  z-index: 0;
+  pointer-events: none;
 
+  transform: rotate(180deg);
+  transform-origin: center;
+
+  opacity: 0.85;
+  filter: drop-shadow(0 14px 40px rgba(0, 0, 0, 0.14));
+}
+
+/* pastikan SVG full & nggak bikin garis/spacing aneh */
+.svgWrapper svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== Responsive wave tuning ===== */
+@media (max-width: 1024px) {
+  .svgWrapper {
+    top: -30px;
+    height: 500px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .svgWrapper {
+    top: -24px;
+    height: 420px !important;
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 480px) {
+  .svgWrapper {
+    top: -18px;
+    height: 340px !important;
+  }
+}
 /* =========================================
    HERO (pakai pola svgWrapper seperti Aspirasi)
 ========================================= */
@@ -21,19 +66,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-.svgWrapper {
-  position: absolute;
-  top: -40px;
-  left: 0;
-  width: 100%;
-  height: 520px;
-  z-index: 0;
-  pointer-events: none;
-  transform: rotate(180deg);
-  opacity: 0.85;
-  filter: drop-shadow(0 14px 40px rgba(0, 0, 0, 0.14));
 }
 
 .heroInner {
@@ -100,7 +132,7 @@
 }
 
 .heroQuick {
-  width: min(920px, 100%);
+  width: min(920px, 92%);
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr auto 1fr auto auto;
@@ -306,7 +338,7 @@
   align-items: center;
 }
 
-.donutStage {
+.donutStage{
   position: relative;
   display: grid;
   place-items: center;
@@ -346,13 +378,16 @@
   filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.16));
 }
 
-.donutCenter {
+.donutCenter{
   position: absolute;
-  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: grid;
   gap: 4px;
   text-align: center;
-  width: 132px;
+  width: 120px;            /* biar gak nyentuh ring */
+  justify-items: center;   /* semua item bener2 center */
   pointer-events: none;
 }
 
@@ -373,11 +408,16 @@
   text-shadow: 0 10px 18px rgba(0, 50, 134, 0.12);
 }
 
-.donutCenterHint {
+.donutCenterHint{
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  font-size: 12px;
+  font-size: 11px;
   color: rgba(21, 36, 58, 0.62);
   font-weight: 700;
+  line-height: 1.2;
+  max-width: 110px;
+  white-space: nowrap;     /* bikin 1 baris rapi */
+  overflow: hidden;
+  text-overflow: ellipsis; /* kalau kepanjangan jadi ... */
 }
 
 .legend {
@@ -427,6 +467,105 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-weight: 900;
   color: rgba(21, 36, 58, 0.72);
+}
+/* ===== Mitra UI ===== */
+.filtersInline{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.filterItem{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.filterLabel{
+  font-weight:700;
+  font-size:12px;
+  color: rgba(21,36,58,.70);
+}
+
+.filterSelect{
+  height:34px;
+  border-radius:10px;
+  border:1px solid rgba(0,0,0,.10);
+  padding:0 10px;
+  font-weight:700;
+  font-size:12px;
+  background:#fff;
+  outline:none;
+}
+
+.filterSelect:focus{
+  border-color: rgba(0,50,134,.35);
+  box-shadow: 0 0 0 4px rgba(0,50,134,.08);
+}
+
+/* row mitra di item */
+.mitraRow{
+  margin-top:8px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.mitraRowTight{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.mitraLabel{
+  font-size:12px;
+  font-weight:800;
+  color: rgba(21,36,58,.70);
+}
+
+.mitraBadges{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.mitraBadge{
+  display:inline-flex;
+  align-items:center;
+  height:22px;
+  padding:0 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  color: #003286;
+  background: rgba(0,50,134,.08);
+  border: 1px solid rgba(0,50,134,.14);
+}
+
+.mitraEmpty{
+  font-size:12px;
+  font-weight:700;
+  color: rgba(21,36,58,.55);
+}
+
+/* header kecil di kolom kanan */
+.rightHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom: 10px;
+}
+
+.rightHeadTitle{
+  font-size:14px;
+  font-weight:900;
+  color:#003286;
 }
 
 /* =========================================
@@ -1295,9 +1434,9 @@
     font-size: 18px;
   }
   .heroQuick {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    text-align: left;
+    width: 90%; /* Memberi jarak aman di kanan-kiri */
+    gap: 12px;
+    padding: 16px;
   }
   .heroQuickDivider {
     display: none;
@@ -1314,10 +1453,110 @@
 }
 
 @media (max-width: 420px) {
-  .heroTitle {
-    font-size: 34px;
+  .hero {
+    height: auto;             /* Biar tidak kaku tingginya */
+    padding-top: 60px;
+    padding-bottom: 40px;
   }
-  .newsTitle {
+  .heroBadge {
+    font-size: 11px;
+    padding: 6px 16px;
+    margin-bottom: 16px;
+  }
+  .heroTitle {
+    font-size: 30px; /* Ukuran font lebih kecil agar tidak patah berantakan */
+    line-height: 1.1;
+  }
+  .heroSubtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+  }
+  .heroQuick {
+    width: 88%;               /* Margin lebih lebar di ponsel kecil */
+    grid-template-columns: 1fr; /* Stack konten secara vertikal */
+    gap: 8px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .heroQuickItem {
+    text-align: center;       /* Center teks saat mode stack */
+  }
+  .heroQuickDivider {
+    display: none;            /* Hilangkan garis pembatas vertikal */
+  }
+  .heroQuickLabel {
+    font-size: 10px;
+  }
+
+  .heroQuickValue {
     font-size: 16px;
+  }
+
+  .heroQuickCta {
+    width: 100%;              /* Tombol penuhi lebar box */
+    height: 40px;
+    font-size: 13px;
+  }
+  /* 4. Section & Typography */
+  .sectionTitle,
+  .sectionTitleAlt {
+    font-size: 26px;
+  }
+
+  /* 5. Agenda & Tabs */
+  .tabs {
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .tabBtn {
+    font-size: 16px;
+  }
+
+  .agendaItem {
+    padding: 14px;
+  }
+
+  .agendaTitle {
+    font-size: 17px;
+  }
+
+  /* 6. News Card Adjustment */
+  .newsToggle {
+    min-height: auto;
+  }
+
+  .newsImage {
+    height: 180px;
+  }
+  
+  .newsTitle {
+    font-size: 15px;
+  }
+
+  /* 7. Modal Adjustment */
+  .modalCard {
+    width: calc(100% - 16px);
+  }
+  
+  .docRow {
+    grid-template-columns: 1fr; /* Stack download button di bawah text */
+    gap: 8px;
+  }
+  
+  .docActions {
+    width: 100%;
+  }
+  
+  .docBtn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .svgWrapper {
+    top: -10px;               /* Naikkan sedikit posisinya */
+    height: 300px !important; /* Perkecil tinggi wave agar tidak memenuhi layar */
+    opacity: 0.95;
   }
 }

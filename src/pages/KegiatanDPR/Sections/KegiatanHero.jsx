@@ -16,7 +16,7 @@ export default function KegiatanHero({
         className={styles.svgWrapper}
         height="560px"
         rotate={180}
-        top={-40}
+        top={-75}
         opacity={0.85}
       />
 
@@ -29,11 +29,7 @@ export default function KegiatanHero({
           Kegiatan <span>DPR</span>
         </h1>
 
-        <p className={styles.heroSubtitle} data-anim="fadeUp">
-          Kalender agenda terhubung dengan rapat/sidang/kunjungan Hinca. Klik tanggal untuk melihat detail kegiatan dan dokumen.
-        </p>
-
-        <div className={styles.heroQuick} data-anim="fadeUp">
+        {/* <div className={styles.heroQuick} data-anim="fadeUp">
           <div className={styles.heroQuickItem}>
             <div className={styles.heroQuickLabel}>Tanggal dipilih</div>
             <div className={styles.heroQuickValue}>{selectedDateLabel}</div>
@@ -51,7 +47,7 @@ export default function KegiatanHero({
           <button type="button" className={styles.heroQuickCta} onClick={onScrollToAgenda}>
             Lihat Agenda ↓
           </button>
-        </div>
+        </div> */}
       </div>
 
       <div className={styles.heroGlow} aria-hidden="true" />

@@ -11,9 +11,9 @@
 .svgWrapper {
   position: absolute;
   left: 0;
-  top: -40px;              /* posisi wave seperti sekarang */
+  top: 0px;              /* posisi wave seperti sekarang */
   width: 100%;
-  height: 560px;           /* match prop height di JSX */
+  height: 600px;           /* match prop height di JSX */
   z-index: 0;
   pointer-events: none;
 
@@ -21,7 +21,7 @@
   transform-origin: center;
 
   opacity: 0.85;
-  filter: drop-shadow(0 14px 40px rgba(0, 0, 0, 0.14));
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.08));
 }
 
 /* pastikan SVG full & nggak bikin garis/spacing aneh */
@@ -61,7 +61,7 @@
   padding-top: 74px; /* aman untuk navbar fixed */
   overflow: hidden;
   background: linear-gradient(180deg, #e6e8e2 0%, #eaf4ff 100%);
-  height: 78vh;
+  height: 55vh;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -619,10 +619,11 @@
 
 .calendarGrid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
-  align-items: center;
+  grid-template-columns: repeat(7, 1fr); /* 7 kolom untuk Senin-Minggu */
+  gap: 8px; /* Jarak antar kotak */
+  width: 100%;
 }
+
 
 .calDow {
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -632,7 +633,21 @@
   padding: 4px 0;
   font-weight: 700;
 }
-
+.dayCell {
+  aspect-ratio: 1 / 1; /* Memaksa tinggi sama dengan lebar */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  border-radius: 8px; /* Opsional: biar agak rounded */
+  transition: all 0.2s ease;
+  
+  /* Hilangkan padding vertical yang keras agar tidak merusak ratio */
+  padding: 5px; 
+  overflow: hidden; /* Mencegah konten meluap jika teks terlalu besar */
+}
 .dayBtn {
   height: 44px;
   border-radius: 12px;
@@ -647,8 +662,9 @@
 }
 
 .dayNum {
-  font-weight: 800;
-  font-size: 13px;
+  font-size: clamp(12px, 2vw, 16px); /* Ukuran font fleksibel */
+  font-weight: 600;
+  z-index: 2;
 }
 
 .inMonth {
@@ -679,7 +695,13 @@
   background: #f2b705;
   box-shadow: 0 8px 16px rgba(242, 183, 5, 0.32);
 }
-
+.eventDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ff4d4f;
+  margin-top: 4px;
+}
 .dayActive {
   background: #0a3a8a !important;
   color: #f5f5f5 !important;
@@ -842,8 +864,21 @@
    Agenda List (kanan)
 ========================================= */
 .agendaList {
-  display: grid;
-  gap: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  
+  /* Tambahkan ini */
+  max-height: 800px; /* Atur tinggi sesuai keinginan */
+  overflow-y: auto;  /* Munculkan scrollbar jika konten lewat batas */
+  padding-right: 8px; /* Ruang untuk scrollbar agar tidak menutupi kartu */
+}
+.agendaList::-webkit-scrollbar {
+  width: 6px;
+}
+.agendaList::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
 }
 
 .agendaItem {
@@ -1419,6 +1454,7 @@
 }
 
 @media (max-width: 760px) {
+
   .hero {
     min-height: auto;
     padding-bottom: 38px;
@@ -1446,6 +1482,16 @@
   }
   .donutWrap {
     gap: 14px;
+  }
+  .calendarGrid {
+    gap: 4px; /* Perkecil jarak antar kotak di mobile */
+  }
+  .dayCell {
+    padding: 2px;
+  }
+  
+  .dayNumber {
+    font-size: 11px;
   }
   .newsList {
     max-height: 640px;
@@ -1512,6 +1558,17 @@
 
   .tabBtn {
     font-size: 16px;
+  }
+  .calendarGrid {
+    gap: 4px; /* Perkecil jarak antar kotak di mobile */
+  }
+  
+  .dayCell {
+    padding: 2px;
+  }
+  
+  .dayNumber {
+    font-size: 11px;
   }
 
   .agendaItem {

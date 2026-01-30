@@ -1,4 +1,27 @@
 import React from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+// Varians untuk Container (Daftar Berita)
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15, // Muncul satu-satu dengan jeda 0.15 detik
+    }
+  }
+};
+
+// Varians untuk Tiap Item Berita
+const itemVariants = {
+  hidden: { opacity: 0, y: 20, scale: 0.98 },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    scale: 1,
+    transition: { duration: 0.5, ease: "easeOut" } 
+  }
+};
 
 export default function KegiatanBerita({
   styles,
@@ -12,7 +35,13 @@ export default function KegiatanBerita({
 }) {
   return (
     <section className={styles.sectionNews}>
-      <div className={styles.sectionHead} data-anim="fadeUp">
+      {/* Header Section */}
+      <motion.div 
+        className={styles.sectionHead}
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+      >
         <div className={styles.flag} aria-hidden="true">
           <span className={styles.flagBlue} />
           <span className={styles.flagGold} />
@@ -20,26 +49,44 @@ export default function KegiatanBerita({
         </div>
         <div className={styles.sectionHeadText}>
           <h2 className={styles.sectionTitleAlt}>Berita &amp; Update</h2>
-          <div className={styles.sectionHint}>Mode rolldown: klik card untuk membuka detail (tanpa pindah page).</div>
+          <div className={styles.sectionHint}>Klik kartu untuk melihat detail berita.</div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Tabs */}
-      <div className={styles.tabs} data-anim="fadeUp">
+      {/* Tabs Filter */}
+      <div className={styles.tabs}>
         {["All", "Opini", "Rapat", "Wawancara", "Dapil"].map((t) => (
-          <button key={t} className={[styles.tabBtn, tab === t ? styles.tabActive : ""].join(" ")} onClick={() => setTab(t)} type="button">
+          <button 
+            key={t} 
+            className={[styles.tabBtn, tab === t ? styles.tabActive : ""].join(" ")} 
+            onClick={() => setTab(t)} 
+            type="button"
+          >
             {t}
           </button>
         ))}
       </div>
 
-      {/* News list (scroll container) */}
-      <div className={styles.newsScroller} data-anim="fadeUp" role="region" aria-label="Daftar berita">
-        <div className={styles.newsList}>
-          {visibleNews.map((n, i) => {
+      <div className={styles.newsScroller} role="region" aria-label="Daftar berita">
+        {/* KEY pada motion.div ini sangat penting agar saat tab berubah, animasi di-reset */}
+        <motion.div 
+          key={tab} 
+          className={styles.newsList}
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          {visibleNews.map((n) => {
             const isOpen = openNewsId === n.id;
             return (
-              <article key={n.id} className={[styles.newsCard, isOpen ? styles.newsOpen : ""].join(" ")} style={{ transitionDelay: `${60 + i * 50}ms` }}>
+              <motion.article 
+                layout // Menghaluskan perpindahan posisi saat filter berubah
+                key={n.id} 
+                variants={itemVariants}
+                className={[styles.newsCard, isOpen ? styles.newsOpen : ""].join(" ")}
+                whileHover={{ y: -5 }}
+              >
                 <button
                   type="button"
                   className={styles.newsToggle}
@@ -53,45 +100,54 @@ export default function KegiatanBerita({
                   <div className={styles.newsBody}>
                     <div className={styles.newsTopRow}>
                       <div className={styles.newsTag}>{n.tag}</div>
-                      <div className={styles.newsDate}>
-                        <span className={styles.calIcon} aria-hidden="true">
-                          📅
-                        </span>
-                        {n.date}
-                      </div>
+                      <div className={styles.newsDate}>📅 {n.date}</div>
                     </div>
 
                     <h3 className={styles.newsTitle}>{n.title}</h3>
 
                     <div className={styles.newsHintRow}>
                       <span className={styles.newsHint}>{isOpen ? "Tutup detail" : "Buka detail"}</span>
-                      <span className={styles.newsChevron} aria-hidden="true">
-                        {isOpen ? "▴" : "▾"}
-                      </span>
+                      <motion.span 
+                        animate={{ rotate: isOpen ? 180 : 0 }}
+                        className={styles.newsChevron}
+                      >
+                        ▾
+                      </motion.span>
                     </div>
                   </div>
                 </button>
 
-                <div className={styles.newsRoll} aria-hidden={!isOpen}>
-                  <div className={styles.newsRollInner}>
-                    <p className={styles.newsExcerpt}>{n.excerpt}</p>
-
-                    <div className={styles.newsActions}>
-                      <button className={styles.newsBtnGhost} type="button">
-                        Lihat Selengkapnya
-                      </button>
-                      <button className={styles.newsBtn} type="button">
-                        Bagikan
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </article>
+                {/* Animasi Expand Detail */}
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.div 
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      style={{ overflow: "hidden" }}
+                    >
+                      <div className={styles.newsRollInner}>
+                        <p className={styles.newsExcerpt}>{n.excerpt}</p>
+                        <div className={styles.newsActions}>
+                          <button className={styles.newsBtnGhost} type="button">Lihat Selengkapnya</button>
+                          <button className={styles.newsBtn} type="button">Bagikan</button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.article>
             );
           })}
-        </div>
+        </motion.div>
 
-        <div className={styles.newsFooterBar}>
+        {/* Load More Button */}
+        <motion.div 
+          className={styles.newsFooterBar}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+        >
           {canLoadMore ? (
             <button className={styles.loadMoreBtn} type="button" onClick={onLoadMore}>
               Muat lebih banyak
@@ -99,7 +155,7 @@ export default function KegiatanBerita({
           ) : (
             <div className={styles.newsEnd}>Semua berita sudah ditampilkan.</div>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

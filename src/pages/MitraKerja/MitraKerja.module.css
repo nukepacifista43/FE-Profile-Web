@@ -1,0 +1,498 @@
+/* ============================
+   MITRA KERJA
+   - Hero dibuat konsisten dengan halaman Aspirasi
+   - Card/panel tetap nuansa “Organisasi” di Profil
+   ============================ */
+
+/* ===== Page wrapper ===== */
+.MitraKerjaPageWrap{
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f9f7f5 0%, #eaf4ff 100%);
+}
+
+.MitraKerjaMain{
+  background: #eaf4ff;
+  padding: 24px 0 64px;
+}
+
+.MitraKerjaContainer{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== HERO (match aspirasi) ===== */
+.MitraKerjaHero{
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f9f7f5 0%, #eaf4ff 100%);
+  height: 55vh;
+  min-height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.MitraKerjaHeroWave{
+  position: absolute;
+  left: 0;
+  top: 0px;
+  width: 100%;
+  height: 600px;
+  z-index: 0;
+  pointer-events: none;
+  transform: rotate(180deg);
+  transform-origin: center;
+  opacity: 0.85;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.08));
+}
+
+.MitraKerjaHeroWave svg{
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.MitraKerjaHeroInner{
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin-top: 60px;
+  text-align: center;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.MitraKerjaHeroTopRow{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.MitraKerjaBackBtn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: 'Lexend', var(--font-heading, 'Lexend'), sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: #0a3a8a;
+  background: rgba(255,255,255,0.95);
+  border: 2px solid #0a3a8a;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 25px rgba(10, 58, 138, 0.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.MitraKerjaBackBtn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 12px 34px rgba(10, 58, 138, 0.18);
+}
+
+.MitraKerjaHeroBadge{
+  display: inline-block;
+  padding: 12px 32px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #0a3a8a;
+  border-radius: 30px;
+  color: #0a3a8a;
+  font-family: 'Lexend', var(--font-heading, 'Lexend'), sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  margin-bottom: 22px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 25px rgba(10, 58, 138, 0.15);
+}
+
+.MitraKerjaHeroTitle{
+  font-size: 52px;
+  font-weight: 900;
+  color: #0a3a8a;
+  margin: 0 0 14px 0;
+  line-height: 1.2;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+  font-family: 'Lexend', var(--font-heading, 'Lexend'), sans-serif;
+}
+
+.MitraKerjaHeroTitle span{
+  color: #2f7fbe;
+  position: relative;
+  display: inline-block;
+}
+
+.MitraKerjaHeroTitle span::after{
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #f3c623, transparent);
+  border-radius: 2px;
+  opacity: 0.85;
+}
+
+.MitraKerjaHeroDesc{
+  margin: 0 auto;
+  max-width: 860px;
+  color: rgba(0,0,0,0.62);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.MitraKerjaHeroTools{
+  margin: 22px auto 0;
+  max-width: 820px;
+  display: grid;
+  gap: 12px;
+  animation: MitraKerjaFadeUp .7s ease both;
+}
+
+.MitraKerjaSearchInputWrap{
+  width: 100%;
+}
+
+.MitraKerjaSearchInput{
+  width: 100%;
+  border-radius: 999px;
+  padding: 14px 16px;
+  border: 1px solid rgba(0,0,0,0.10);
+  background: rgba(255,255,255,0.92);
+  outline: none;
+  color: rgba(0,0,0,0.82);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.MitraKerjaSearchInput:focus{
+  border-color: rgba(0,50,134,0.35);
+  box-shadow: 0 0 0 4px rgba(0,50,134,0.10), 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.MitraKerjaFilterRow{
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.MitraKerjaFilterLabel{
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(0,0,0,0.60);
+  font-family: 'Lexend', var(--font-heading, 'Lexend'), sans-serif;
+}
+
+.MitraKerjaSelect{
+  min-width: 240px;
+  border-radius: 14px;
+  padding: 12px 12px;
+  border: 1px solid rgba(0,0,0,0.10);
+  background: rgba(255,255,255,0.92);
+  outline: none;
+  color: rgba(0,0,0,0.82);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.MitraKerjaClearBtn{
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-family: 'Lexend', var(--font-heading, 'Lexend'), sans-serif;
+  font-weight: 900;
+  color: #0a3a8a;
+  background: rgba(243, 198, 35, 0.95);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.MitraKerjaClearBtn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+}
+
+.MitraKerjaStatsRow{
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.MitraKerjaStatPill{
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  color: rgba(0,0,0,0.70);
+  font-size: 13px;
+}
+
+.MitraKerjaStatPill b{
+  color: #0a3a8a;
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+
+/* ===== Groups ===== */
+.MitraKerjaGroups{
+  display: grid;
+  gap: 18px;
+}
+
+/* Panel biru seperti ORGANISASI */
+.MitraKerjaPanel{
+  background: var(--primary-blue, #003286);
+  border-radius: 22px;
+  box-shadow: 0 18px 44px rgba(0,0,0,0.14);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 16px;
+  overflow: hidden;
+  animation: MitraKerjaFadeUp .6s ease both;
+}
+
+.MitraKerjaPanelHeader{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.MitraKerjaPanelTitle{
+  margin: 0;
+  font-family: 'Lexend', var(--font-heading, 'Lexend'), sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: .4px;
+}
+
+.MitraKerjaPanelSub{
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255,255,255,0.78);
+}
+
+.MitraKerjaList{
+  display: grid;
+  gap: 12px;
+}
+
+/* Item putih */
+.MitraKerjaCard{
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px 12px;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.MitraKerjaCard:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px rgba(0,0,0,0.12);
+  border-color: rgba(10,58,138,0.18);
+}
+
+.MitraKerjaLogoWrap{
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: rgba(0,0,0,0.04);
+}
+
+.MitraKerjaLogoImg{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.MitraKerjaLogoFallback{
+  font-family: 'Lexend', var(--font-heading, 'Lexend'), sans-serif;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: .6px;
+}
+
+.MitraKerjaCardContent{
+  display: grid;
+  gap: 8px;
+}
+
+.MitraKerjaCardTop{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.MitraKerjaName{
+  font-weight: 900;
+  color: rgba(0,0,0,0.84);
+  font-size: 14px;
+}
+
+.MitraKerjaTag{
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0,50,134,0.10);
+  border: 1px solid rgba(0,50,134,0.16);
+  color: var(--primary-blue, #003286);
+  white-space: nowrap;
+}
+
+/* meta rows */
+.MitraKerjaMeta{
+  display: grid;
+  gap: 8px;
+}
+
+.MitraKerjaRow{
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 14px;
+  background: #f4f6fb;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.MitraKerjaLabel{
+  font-weight: 900;
+  color: rgba(0,0,0,0.62);
+  font-size: 12px;
+}
+
+.MitraKerjaValue{
+  color: rgba(0,0,0,0.78);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* kontak list */
+.MitraKerjaContactList{
+  margin: 0;
+  padding-left: 16px;
+}
+
+.MitraKerjaContactItem{
+  margin: 2px 0;
+}
+
+.MitraKerjaContactKey{
+  font-weight: 800;
+  color: rgba(0,0,0,0.68);
+}
+
+.MitraKerjaContactVal{
+  color: rgba(0,0,0,0.76);
+}
+
+/* ===== Empty State ===== */
+.MitraKerjaEmpty{
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 22px;
+  padding: 26px 18px;
+  text-align: center;
+  box-shadow: 0 18px 44px rgba(0,0,0,0.10);
+}
+
+.MitraKerjaEmptyTitle{
+  font-family: 'Lexend', var(--font-heading, 'Lexend'), sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: #0a3a8a;
+}
+
+.MitraKerjaEmptySub{
+  margin-top: 8px;
+  color: rgba(0,0,0,0.62);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ===== Animations ===== */
+@keyframes MitraKerjaFadeUp{
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Responsive (match aspirasi behavior) ===== */
+@media (max-width: 1024px){
+  .MitraKerjaHeroWave{
+    top: -30px;
+    height: 500px !important;
+  }
+}
+
+@media (max-width: 768px){
+  .MitraKerjaHero{
+    height: auto;
+    padding: 140px 0 80px;
+  }
+  .MitraKerjaHeroWave{
+    top: -24px;
+    height: 420px !important;
+    opacity: 0.9;
+  }
+
+  .MitraKerjaHeroTitle{
+    font-size: 40px;
+  }
+
+  .MitraKerjaSelect{
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 520px){
+  .MitraKerjaCard{
+    grid-template-columns: 56px 1fr;
+  }
+  .MitraKerjaRow{
+    grid-template-columns: 1fr;
+  }
+  .MitraKerjaPanelHeader{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px){
+  .MitraKerjaHeroWave{
+    top: -18px;
+    height: 340px !important;
+  }
+
+  .MitraKerjaHeroTitle{
+    font-size: 34px;
+  }
+
+  .MitraKerjaHeroDesc{
+    font-size: 14px;
+  }
+
+  .MitraKerjaSelect{
+    min-width: 100%;
+  }
+}

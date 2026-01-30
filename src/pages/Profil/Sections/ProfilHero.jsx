@@ -1,41 +1,88 @@
-// src/components/Profil/ProfilHero/ProfilHero.jsx
 import React from "react";
+import { motion } from "framer-motion";
 import styles from "../Profil.module.css";
 
 export default function ProfilHero() {
+  // Varians untuk teks (muncul dari kiri ke kanan)
+  const textVariants = {
+    hidden: { opacity: 0, x: -30 },
+    visible: (i) => ({
+      opacity: 1,
+      x: 0,
+      transition: {
+        delay: 0.3 + i * 0.2,
+        duration: 0.8,
+        ease: "easeOut",
+      },
+    }),
+  };
+
   return (
     <section className={styles.profilHeroSection}>
       <div className={styles.profilHeroInner}>
-        <div className={styles.profilHeroImageWrap}>
+        {/* Foto Profil dengan animasi Scale & Fade */}
+        <motion.div 
+          className={styles.profilHeroImageWrap}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+        >
           <img
             src="/images/profil-hero-bg.png"
             alt="Dr. Hinca Ikara Putra Panjaitan XIII"
             className={styles.profilHeroImage}
             loading="eager"
           />
-        </div>
+        </motion.div>
 
         <div className={styles.profilHeroText}>
-          <h1 className={styles.profilHeroName}>
+          {/* Judul Nama */}
+          <motion.h1 
+            className={styles.profilHeroName}
+            custom={0}
+            initial="hidden"
+            animate="visible"
+            variants={textVariants}
+          >
             Dr. Hinca Ikara Putra
             <br />
             Panjaitan XIII
-          </h1>
+          </motion.h1>
 
-          <p className={styles.profilHeroRoleRow}>
+          {/* Role Row */}
+          <motion.p 
+            className={styles.profilHeroRoleRow}
+            custom={1}
+            initial="hidden"
+            animate="visible"
+            variants={textVariants}
+          >
             <span className={styles.profilHeroRoleAccent}>Anggota Komisi III DPR RI</span>
             <span className={styles.profilHeroRoleDash} aria-hidden="true" />
             <span className={styles.profilHeroRoleMuted}>Fraksi Partai Demokrat</span>
-          </p>
+          </motion.p>
 
-          <p className={styles.profilHeroDesc}>
+          {/* Deskripsi Singkat */}
+          <motion.p 
+            className={styles.profilHeroDesc}
+            custom={2}
+            initial="hidden"
+            animate="visible"
+            variants={textVariants}
+          >
             Politikus dan akademisi hukum tata negara yang konsisten mengabdikan diri pada penguatan demokrasi,
             supremasi hukum, dan kepentingan rakyat Indonesia.
-          </p>
+          </motion.p>
         </div>
       </div>
 
-      <div className={styles.profilHeroWaveWrap}>
+      {/* Wave Section dengan animasi naik perlahan */}
+      <motion.div 
+        className={styles.profilHeroWaveWrap}
+        initial={{ y: 100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
+      >
         <svg
           viewBox="0 0 1440 572"
           fill="none"
@@ -97,7 +144,7 @@ export default function ProfilHero() {
             </radialGradient>
           </defs>
         </svg>
-      </div>
+      </motion.div>
     </section>
   );
 }

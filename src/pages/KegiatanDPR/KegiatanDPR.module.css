@@ -205,7 +205,7 @@
    MAIN
 ========================================= */
 .main {
-  background: #f4f6fb;
+  background: #eaf4ff;
   padding: 36px 0 80px;
 }
 
@@ -1616,4 +1616,29 @@
     height: 300px !important; /* Perkecil tinggi wave agar tidak memenuhi layar */
     opacity: 0.95;
   }
+}
+
+/*=====ANIMASI=======*/
+/* Tambahkan di KegiatanDPR.module.css */
+
+.heroTitle span {
+  background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* Animasi untuk kartu agar terlihat melayang saat hover */
+.agendaItem, .newsCard {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.agendaItem:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
 }

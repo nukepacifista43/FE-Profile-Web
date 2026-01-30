@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function KegiatanAgenda({
   styles,
@@ -32,10 +33,24 @@ export default function KegiatanAgenda({
   // components
   DonutChart,
 }) {
-  // ===== Mitra Filter (local state, aman karena di dalam component) =====
+  // ===== Mitra Filter (local state) =====
   const [activeMitra, setActiveMitra] = useState("ALL");
 
-  // Ambil semua mitra yang ada di dataset (unique)
+  // --- Framer Motion Variants ---
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, x: 15 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.3 } }
+  };
+
+  // --- Logika Filter Mitra ---
   const mitraOptions = useMemo(() => {
     const allEvents = Array.from(eventMap.values()).flat();
     const set = new Set();
@@ -70,11 +85,8 @@ export default function KegiatanAgenda({
     return agendaLatest.filter(matchMitra);
   }, [agendaLatest, activeMitra]);
 
-  // Reset mitra ketika type (donut) berubah biar UX enak (opsional)
-  // Kalau kamu mau mitra tetap, hapus baris ini.
   const onPickType = (label) => {
     setActiveType(label);
-    // setActiveMitra("ALL"); // uncomment kalau mau reset mitra saat ganti tipe
   };
 
   const renderMitraBadges = (ev) => {
@@ -94,7 +106,12 @@ export default function KegiatanAgenda({
 
   return (
     <section id="agenda-section" className={styles.section}>
-      <div className={styles.sectionHead} data-anim="fadeUp">
+      <motion.div 
+        className={styles.sectionHead}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+      >
         <div className={styles.flag} aria-hidden="true">
           <span className={styles.flagBlue} />
           <span className={styles.flagGold} />
@@ -106,17 +123,27 @@ export default function KegiatanAgenda({
             Interaktif: klik segmen donut untuk filter tipe agenda, klik tanggal untuk melihat agenda harian.
           </div>
         </div>
-      </div>
+      </motion.div>
 
       <div className={styles.agendaGrid}>
         {/* Left column */}
         <div className={styles.leftCol}>
-          <div className={styles.cardLift}>
+          <motion.div 
+            className={styles.cardLift}
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+          >
             <DonutChart segments={chartSegments} activeLabel={activeType} onPick={onPickType} />
-          </div>
+          </motion.div>
 
           {/* Calendar */}
-          <div className={styles.calendarCard} data-anim="fadeUp">
+          <motion.div 
+            className={styles.calendarCard}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
             <div className={styles.calendarTop}>
               <button
                 className={styles.calBtn}
@@ -134,20 +161,14 @@ export default function KegiatanAgenda({
               <div className={styles.calSelects}>
                 <select className={styles.select} value={month} onChange={(e) => setMonth(Number(e.target.value))} aria-label="Pilih bulan">
                   {MONTHS_ID.map((m, i) => (
-                    <option key={m} value={i}>
-                      {m}
-                    </option>
+                    <option key={m} value={i}>{m}</option>
                   ))}
                 </select>
 
                 <select className={styles.select} value={year} onChange={(e) => setYear(Number(e.target.value))} aria-label="Pilih tahun">
                   {Array.from({ length: 7 }).map((_, i) => {
                     const y = now.getFullYear() - 3 + i;
-                    return (
-                      <option key={y} value={y}>
-                        {y}
-                      </option>
-                    );
+                    return <option key={y} value={y}>{y}</option>;
                   })}
                 </select>
               </div>
@@ -168,14 +189,11 @@ export default function KegiatanAgenda({
 
             <div className={styles.calendarGrid}>
               {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => (
-                <div key={d} className={styles.calDow}>
-                  {d}
-                </div>
+                <div key={d} className={styles.calDow}>{d}</div>
               ))}
 
               {rows.flat().map((cell, idx) => {
                 const isActive = cell.inMonth && cell.day === activeDay;
-
                 const iso = cell.inMonth ? `${year}-${String(month + 1).padStart(2, "0")}-${String(cell.day).padStart(2, "0")}` : null;
                 const count = iso ? (eventMap.get(iso) || []).length : 0;
                 const hasEvents = cell.inMonth && count > 0;
@@ -197,7 +215,9 @@ export default function KegiatanAgenda({
                     type="button"
                   >
                     <span className={styles.dayNum}>{cell.day}</span>
-                    {hasEvents ? <span className={styles.dayDot} aria-hidden="true" /> : null}
+                    {hasEvents && (
+                       <motion.span layoutId="activeDot" className={styles.dayDot} aria-hidden="true" />
+                    )}
                   </button>
                 );
               })}
@@ -214,142 +234,128 @@ export default function KegiatanAgenda({
             </div>
 
             {/* List agenda untuk hari dipilih */}
-            <div className={styles.dayAgenda} data-anim="fadeUp">
+            <div className={styles.dayAgenda}>
               <div className={styles.dayAgendaHead}>
                 <div className={styles.dayAgendaTitle}>Agenda pada {selectedDateLabel}</div>
 
                 <div className={styles.filtersInline}>
-                  {/* Filter Mitra */}
                   <div className={styles.filterItem}>
                     <span className={styles.filterLabel}>Mitra:</span>
                     <select
                       className={styles.filterSelect}
                       value={activeMitra}
                       onChange={(e) => setActiveMitra(e.target.value)}
-                      aria-label="Filter mitra rapat"
                     >
                       <option value="ALL">Semua Mitra</option>
                       {mitraOptions.map((m) => (
-                        <option key={m} value={m}>
-                          {m}
-                        </option>
+                        <option key={m} value={m}>{m}</option>
                       ))}
                     </select>
                   </div>
-
-                  {/* Reset type filter */}
-                  {activeType ? (
+                  {activeType && (
                     <button className={styles.clearFilter} type="button" onClick={() => setActiveType(null)}>
                       Reset tipe
                     </button>
-                  ) : null}
+                  )}
                 </div>
               </div>
 
-              {agendaDayFiltered.length ? (
-                <div className={styles.dayAgendaList}>
-                  {agendaDayFiltered.map((ev) => (
-                    <button key={ev.id} className={styles.dayAgendaItem} type="button" onClick={() => openDocs(ev)}>
-                      <div className={styles.dayAgendaType}>{ev.type}</div>
-
-                      <div className={styles.dayAgendaText}>
-                        <div className={styles.dayAgendaTtl}>{ev.title}</div>
-                        <div className={styles.dayAgendaLoc}>{ev.location}</div>
-
-                        {/* Mitra Highlight */}
-                        <div className={styles.mitraRow}>
-                          <span className={styles.mitraLabel}>Mitra:</span>
-                          {renderMitraBadges(ev)}
+              <motion.div 
+                key={selectedISO + activeMitra}
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className={styles.dayAgendaList}
+              >
+                <AnimatePresence mode="popLayout">
+                  {agendaDayFiltered.length ? (
+                    agendaDayFiltered.map((ev) => (
+                      <motion.button 
+                        layout
+                        key={ev.id} 
+                        variants={itemVariants}
+                        className={styles.dayAgendaItem} 
+                        type="button" 
+                        onClick={() => openDocs(ev)}
+                      >
+                        <div className={styles.dayAgendaType}>{ev.type}</div>
+                        <div className={styles.dayAgendaText}>
+                          <div className={styles.dayAgendaTtl}>{ev.title}</div>
+                          <div className={styles.dayAgendaLoc}>{ev.location}</div>
+                          <div className={styles.mitraRow}>
+                            <span className={styles.mitraLabel}>Mitra:</span>
+                            {renderMitraBadges(ev)}
+                          </div>
                         </div>
-                      </div>
-
-                      <div className={styles.dayAgendaCta}>Dokumen →</div>
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className={styles.dayAgendaEmpty}>
-                  Tidak ada agenda pada tanggal ini{activeMitra !== "ALL" ? ` untuk mitra "${activeMitra}".` : "."}
-                </div>
-              )}
+                        <div className={styles.dayAgendaCta}>Dokumen →</div>
+                      </motion.button>
+                    ))
+                  ) : (
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={styles.dayAgendaEmpty}>
+                      Tidak ada agenda pada tanggal ini.
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Right column agenda list */}
+        {/* Right column: Agenda Terkini */}
         <div className={styles.rightCol}>
-          {/* Header filter untuk list kanan (biar konsisten) */}
-          <div className={styles.rightHead} data-anim="fadeUp">
+          <div className={styles.rightHead}>
             <div className={styles.rightHeadTitle}>Agenda Terkini</div>
-
             <div className={styles.filterItem}>
               <span className={styles.filterLabel}>Mitra:</span>
-              <select className={styles.filterSelect} value={activeMitra} onChange={(e) => setActiveMitra(e.target.value)} aria-label="Filter mitra rapat (terkini)">
+              <select className={styles.filterSelect} value={activeMitra} onChange={(e) => setActiveMitra(e.target.value)}>
                 <option value="ALL">Semua Mitra</option>
                 {mitraOptions.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
+                  <option key={m} value={m}>{m}</option>
                 ))}
               </select>
             </div>
           </div>
 
-          <div className={styles.agendaList} data-anim="fadeUp">
-            {agendaLatestFiltered.map((ev, i) => (
-              <article key={ev.id} className={styles.agendaItem} style={{ transitionDelay: `${90 + i * 70}ms` }} data-anim="fadeUp">
+          <motion.div 
+            key={activeMitra + activeType}
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className={styles.agendaList}
+          >
+            {agendaLatestFiltered.map((ev) => (
+              <motion.article 
+                layout
+                key={ev.id} 
+                variants={itemVariants}
+                className={styles.agendaItem}
+              >
                 <div className={styles.agendaMeta}>
-                  <span className={styles.clock} aria-hidden="true">
-                    ⏱
-                  </span>
-                  <span className={styles.updated}>
-                    {ev.dateISO} • {ev.type}
-                  </span>
+                  <span className={styles.clock} aria-hidden="true">⏱</span>
+                  <span className={styles.updated}>{ev.dateISO} • {ev.type}</span>
                 </div>
-
                 <h3 className={styles.agendaTitle}>{ev.title}</h3>
-
-                {/* Mitra Highlight */}
                 <div className={styles.mitraRowTight}>
                   <span className={styles.mitraLabel}>Mitra:</span>
                   {renderMitraBadges(ev)}
                 </div>
-
                 <button className={styles.docLinkBtn} type="button" onClick={() => openDocs(ev)}>
-                  <span className={styles.dlIcon} aria-hidden="true">
-                    ⤓
-                  </span>
+                  <span className={styles.dlIcon} aria-hidden="true">⤓</span>
                   Lihat Dokumen
                 </button>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
 
-          <div className={styles.moreWrap} data-anim="fadeUp">
+          <div className={styles.moreWrap}>
             <div className={styles.moreHint}>
               {activeType ? (
                 <>
-                  Menampilkan agenda dengan filter <b>{activeType}</b>.
-                  {activeMitra !== "ALL" ? (
-                    <>
-                      {" "}
-                      Mitra: <b>{activeMitra}</b>.
-                    </>
-                  ) : null}{" "}
-                  <button type="button" className={styles.moreReset} onClick={() => setActiveType(null)}>
-                    Reset
-                  </button>
+                  Filter tipe: <b>{activeType}</b>.{" "}
+                  <button type="button" className={styles.moreReset} onClick={() => setActiveType(null)}>Reset</button>
                 </>
               ) : (
-                <>
-                  Menampilkan agenda terkini.
-                  {activeMitra !== "ALL" ? (
-                    <>
-                      {" "}
-                      Mitra: <b>{activeMitra}</b>.
-                    </>
-                  ) : null}
-                </>
+                "Menampilkan agenda terkini."
               )}
             </div>
           </div>

@@ -1,5 +1,5 @@
 import React from "react";
-
+import { motion } from "framer-motion";
 export default function KegiatanHero({
   styles,
   HeroWave,
@@ -12,22 +12,38 @@ export default function KegiatanHero({
 
   return (
     <header className={styles.hero}>
-      <HeroWave
-        className={styles.svgWrapper}
-        height="560px"
-        rotate={180}
-        top={-75}
-        opacity={0.85}
-      />
-
+      {/* Wave Background dengan Fade In */}
+      <motion.div 
+        initial={{ opacity: 0 }} 
+        animate={{ opacity: 0.85 }} 
+        transition={{ duration: 1.5 }}
+      >
+        <HeroWave
+          className={styles.svgWrapper}
+          height="560px"
+          rotate={180}
+          top={-75}
+          opacity={0.85}
+        />
+      </motion.div>
       <div className={styles.heroInner}>
-        <div className={styles.heroBadge} aria-hidden="true" data-anim="fadeUp">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className={styles.heroBadge}
+        >
           Agenda • Rapat • Sidang • Kunjungan
-        </div>
+        </motion.div>
 
-        <h1 className={styles.heroTitle} data-anim="fadeUp">
+        <motion.h1 
+          initial={{ opacity: 0, scale: 0.9, filter: "blur(10px)" }}
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className={styles.heroTitle}
+        >
           Kegiatan <span>DPR</span>
-        </h1>
+        </motion.h1>
 
         {/* <div className={styles.heroQuick} data-anim="fadeUp">
           <div className={styles.heroQuickItem}>

@@ -1,7 +1,3 @@
-/* ===========================
-   HOME MODULE (STYLE LAMA + RESPONSIVE PRO)
-   =========================== */
-
 :root{
   --primary-blue:#003286;
   --secondary-yellow:#FFB703;
@@ -421,6 +417,7 @@
   /* Gunakan auto-fit agar jumlah kolom menyesuaikan lebar kontainer */
   grid-template-columns: repeat(3, 1fr); 
   gap: 30px;
+  padding-left: 20px;
   margin-top: 50px;
 }
 

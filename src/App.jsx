@@ -7,6 +7,8 @@ import Aspirasi from './pages/Aspirasi/Aspirasi';
 import KegiatanDPR from './pages/KegiatanDPR/KegiatanDPR';
 import Publikasi from './pages/Publikasi/Publikasi';
 import Dapil from './pages/Dapil/Dapil';
+import RumahAspirasi from "./pages/Aspirasi/RumahAspirasi";
+import MitraKerja from "./pages/MitraKerja/MitraKerja";
 
 function App() {
   return (
@@ -18,6 +20,8 @@ function App() {
         <Route path="/kegiatandpr" element={<KegiatanDPR />} />
         <Route path="/publikasi" element={<Publikasi />} />
         <Route path="/dapil" element={<Dapil />} />
+        <Route path="/aspirasi/rumah-aspirasi" element={<RumahAspirasi />} />
+        <Route path="/mitrakerja/mitra-kerja" element={<MitraKerja />} /> 
       </Routes>
     </Layout>
   );

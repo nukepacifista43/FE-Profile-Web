@@ -12,9 +12,12 @@ import Dapil from './pages/Dapil/Dapil';
 import RumahAspirasi from "./pages/Aspirasi/RumahAspirasi";
 import MitraKerja from "./pages/MitraKerja/MitraKerja";
 
+import ScrollToTop from './components/Reuseable/ScrollToTop';
+
 function App() {
   return (
     <Layout>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/profil" element={<Profil />} />

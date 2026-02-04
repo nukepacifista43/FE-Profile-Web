@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import styles from "../Home.module.css";
+import UpdateHomeSection from "./UpdateHomeSection";
 
 export default function HeroHome() {
   return (
@@ -39,6 +40,11 @@ export default function HeroHome() {
             fill="#B8D3EA"
           />
         </motion.svg>
+      </div>
+
+      {/* ✅ Floating Update Overlay (TIDAK mengubah hero image / anim) */}
+      <div className={styles.HomeHeroUpdateFloat}>
+        <UpdateHomeSection variant="hero" />
       </div>
     </section>
   );

@@ -11,7 +11,7 @@ const Navbar = () => {
       { label: "Beranda", path: "/" },
       { label: "Profil", path: "/profil" },
       { label: "Kegiatan DPR", path: "/kegiatanDPR" },
-      { label: "Dapil", path: "/dapil" },
+      { label: "Pemilu", path: "/dapil" },
       { label: "Publikasi", path: "/publikasi" },
       { label: "Aspirasi", path: "/aspirasi" },
     ],

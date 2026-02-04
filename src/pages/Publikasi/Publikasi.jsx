@@ -1,5 +1,6 @@
 // src/pages/Publikasi/Publikasi.jsx
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import styles from "./Publikasi.module.css";
 
 import { getPublikasiMock } from "./PublikasiMockData";
@@ -7,50 +8,68 @@ import { PublikasiHero } from "./sections/PublikasiHero";
 import { PublikasiTools } from "./sections/PublikasiTools";
 import { PublikasiSectionHead } from "./sections/PublikasiSectionHead";
 import { PublikasiBukuSection } from "./sections/PublikasiBukuSection";
-import { PublikasiArtikelSection } from "./sections/PublikasiArtikelSection";
-import { PublikasiDokumenSection } from "./sections/PublikasiDokumenSection";
+import { PublikasiTorsaSection } from "./sections/PublikasiTorsaSection";
+
+// Video sections (tab di bawah Torso Politik)
+import { PublikasiTorsoVideoSection } from "./sections/PublikasiTorsoVideoSection";
+import { SibukkaPikkiran } from "./sections/SibukkaPikkiran";
 
 export default function Publikasi() {
+  const location = useLocation();
+
   const { buku, artikel, dokumen } = useMemo(() => getPublikasiMock(), []);
 
-  // Search masih 1 input, berlaku untuk buku + tab bawah (artikel/dokumen)
+  // Search masih 1 input, berlaku untuk buku + torso politik (artikel)
   const [PublikasiQuery, setPublikasiQuery] = useState("");
 
-  // Tab bawah (setelah Buku)
-  const [PublikasiTab, setPublikasiTab] = useState("artikel"); // "artikel" | "dokumen"
+  // Tab VIDEO (setelah Torso Politik)
+  const [PublikasiVideoTab, setPublikasiVideoTab] = useState("torso"); // "torso" | "sibukka"
+
+  // ✅ Auto set tab & scroll berdasarkan hash dari Home:
+  // /publikasi#torsa-politik
+  // /publikasi#video-torso
+  // /publikasi#sibukka
+  useEffect(() => {
+    const hash = (location.hash || "").replace("#", "");
+
+    if (hash === "video-torso") setPublikasiVideoTab("torso");
+    if (hash === "sibukka") setPublikasiVideoTab("sibukka");
+
+    if (hash) {
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+    }
+  }, [location.hash]);
 
   const PublikasiFilteredBuku = useMemo(() => {
     if (!PublikasiQuery) return buku;
     const q = PublikasiQuery.toLowerCase();
     return buku.filter((x) =>
-      [x.judul, x.deskripsi, x.tahun, x.penerbit, x.penulis, x.sinopsis]
-        .join(" ")
-        .toLowerCase()
-        .includes(q)
+      [x.judul, x.deskripsi, x.tahun, x.penerbit, x.penulis, x.sinopsis].join(" ").toLowerCase().includes(q)
     );
   }, [buku, PublikasiQuery]);
 
-  const PublikasiFilteredArtikel = useMemo(() => {
+  // Torso Politik (opini / tulisan)
+  const PublikasiFilteredTorsoPolitik = useMemo(() => {
     if (!PublikasiQuery) return artikel;
     const q = PublikasiQuery.toLowerCase();
-    return artikel.filter((x) =>
-      [x.judul, x.ringkas, x.tanggal, x.sumber].join(" ").toLowerCase().includes(q)
-    );
+    return artikel.filter((x) => [x.judul, x.ringkas, x.tanggal, x.sumber].join(" ").toLowerCase().includes(q));
   }, [artikel, PublikasiQuery]);
 
+  // Dokumen (masih dipakai utk stats / bisa dipakai section lain)
   const PublikasiFilteredDokumen = useMemo(() => {
     if (!PublikasiQuery) return dokumen;
     const q = PublikasiQuery.toLowerCase();
-    return dokumen.filter((x) =>
-      [x.judul, x.jenis, x.tanggal, x.ukuran].join(" ").toLowerCase().includes(q)
-    );
+    return dokumen.filter((x) => [x.judul, x.jenis, x.tanggal, x.ukuran].join(" ").toLowerCase().includes(q));
   }, [dokumen, PublikasiQuery]);
 
   return (
     <div className={styles.PublikasiPage}>
       <PublikasiHero />
 
-      {/* Tools sekarang fokus: pencarian + stats (tanpa tabs) */}
+      {/* Tools: pencarian + stats */}
       <PublikasiTools
         query={PublikasiQuery}
         setQuery={setPublikasiQuery}
@@ -67,40 +86,54 @@ export default function Publikasi() {
             <PublikasiBukuSection items={PublikasiFilteredBuku} />
 
             {/* =========================
-                SECTION 2: TAB (ARTIKEL / DOKUMEN) — DI BAWAH BUKU
+                SECTION 2: TORSO POLITIK (SETELAH BUKU)
+                ✅ target: /publikasi#torsa-politik
+                ========================= */}
+            <div id="torsa-politik" style={{ scrollMarginTop: 110 }}>
+              <PublikasiTorsaSection items={PublikasiFilteredTorsoPolitik} />
+            </div>
+
+            {/* =========================
+                SECTION 3: TAB VIDEO
                 ========================= */}
             <div className={styles.PublikasiAfterBookTabsWrap}>
-              <div className={styles.PublikasiAfterBookTabs} role="tablist" aria-label="Pilih publikasi lanjutan">
+              <div className={styles.PublikasiAfterBookTabs} role="tablist" aria-label="Pilih video publikasi">
                 <button
                   type="button"
                   className={`${styles.PublikasiAfterBookTabBtn} ${
-                    PublikasiTab === "Torsa Politik" ? styles.PublikasiAfterBookTabActive : ""
+                    PublikasiVideoTab === "torso" ? styles.PublikasiAfterBookTabActive : ""
                   }`}
-                  onClick={() => setPublikasiTab("artikel")}
+                  onClick={() => setPublikasiVideoTab("torso")}
                   role="tab"
-                  aria-selected={PublikasiTab === "artikel"}
+                  aria-selected={PublikasiVideoTab === "torso"}
                 >
-                  Torsa Politik
+                  Video Torso Politik
                 </button>
 
                 <button
                   type="button"
                   className={`${styles.PublikasiAfterBookTabBtn} ${
-                    PublikasiTab === "dokumen" ? styles.PublikasiAfterBookTabActive : ""
+                    PublikasiVideoTab === "sibukka" ? styles.PublikasiAfterBookTabActive : ""
                   }`}
-                  onClick={() => setPublikasiTab("dokumen")}
+                  onClick={() => setPublikasiVideoTab("sibukka")}
                   role="tab"
-                  aria-selected={PublikasiTab === "dokumen"}
+                  aria-selected={PublikasiVideoTab === "sibukka"}
                 >
-                  Sibukka Pikkiran
+                  Video Sibukka Pikkiran
                 </button>
               </div>
             </div>
 
-            <PublikasiSectionHead tab={PublikasiTab} />
+            {/* ✅ target: /publikasi#video-torso */}
+            <div id="video-torso" style={{ scrollMarginTop: 110 }}>
+              {PublikasiVideoTab === "torso" && <PublikasiTorsoVideoSection />}
+            </div>
 
-            {PublikasiTab === "artikel" && <PublikasiArtikelSection items={PublikasiFilteredArtikel} />}
-            {PublikasiTab === "dokumen" && <PublikasiDokumenSection items={PublikasiFilteredDokumen} />}
+            {/* ✅ target: /publikasi#sibukka */}
+            <div id="sibukka" style={{ scrollMarginTop: 110 }}>
+              {PublikasiVideoTab === "sibukka" && <SibukkaPikkiran items={PublikasiFilteredDokumen} />}
+            </div>
+
           </div>
         </div>
       </main>

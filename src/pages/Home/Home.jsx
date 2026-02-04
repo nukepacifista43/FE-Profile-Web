@@ -4,8 +4,10 @@ import HeroHome from "./Sections/HeroHome";
 import AboutHome from "./Sections/AboutHome";
 import QuickServices from "./Sections/QuickServices";
 import HomeBookSection from "./Sections/HomeBookSection";
-import AspirasiSection from "./Sections/AspirasiSection";
+// import AspirasiSection from "./Sections/AspirasiSection";
 import NewsSection from "./Sections/NewsSection";
+import UpdateHomeSection from "./Sections/UpdateHomeSection";
+
 
 
 export default function Home() {
@@ -17,6 +19,7 @@ export default function Home() {
 
   // ✅ NEWS tabs
   const [activeTab, setActiveTab] = useState("All");
+  
 
   // ✅ VIDEO (About Right)
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -70,19 +73,19 @@ export default function Home() {
       icon: "/images/icon-pemilu.png",
       title: "PEMILU",
       desc: "Informasi terkini seputar pemilihan umum dan partisipasi demokrasi.",
-      href: "#pemilu",
+      href: "/pemilu",
     },
     {
       icon: "/images/icon-publikasi.png",
       title: "PUBLIKASI",
       desc: "Kumpulan karya tulis, opini, dan publikasi resmi.",
-      href: "#publikasi",
+      href: "/publikasi",
     },
     {
       icon: "/images/icon-dpr.png",
       title: "KEGIATAN DPR",
       desc: "Aktivitas dan kinerja di Dewan Perwakilan Rakyat.",
-      href: "#kegiatan-dpr",
+      href: "/kegiatandpr",
     },
   ];
 
@@ -102,6 +105,8 @@ export default function Home() {
 
       <QuickServices sectionRefs={sectionRefs} isVisible={isVisible} services={services} />
 
+      {/* <UpdateHomeSection sectionRefs={sectionRefs} isVisible={isVisible} /> */}
+
       <HomeBookSection
         sectionRefs={sectionRefs}
         isVisible={isVisible}
@@ -110,7 +115,7 @@ export default function Home() {
         setIsCarouselPaused={setIsCarouselPaused}
       />
 
-      <AspirasiSection sectionRefs={sectionRefs} isVisible={isVisible} />
+      {/* <AspirasiSection sectionRefs={sectionRefs} isVisible={isVisible} /> */}
 
       <NewsSection
         sectionRefs={sectionRefs}

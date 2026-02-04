@@ -122,7 +122,7 @@ export default function ProfilPojok({ pojokData, batikDivider }) {
         </aside>
       </div>
 
-      {batikDivider ? <div className={styles.profilBatikDivider} style={{ backgroundImage: `url(${batikDivider})` }} /> : null}
+      {/* {batikDivider ? <div className={styles.profilBatikDivider} style={{ backgroundImage: `url(${batikDivider})` }} /> : null} */}
     </section>
   );
 }

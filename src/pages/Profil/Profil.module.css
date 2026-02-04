@@ -990,7 +990,7 @@
   margin:30px auto 0;
   position: relative;
   z-index: 1;
-  padding-bottom: 0;
+  padding-bottom: 20px;
 }
 
 .profilPojokTopLine {
@@ -1025,6 +1025,7 @@
   position: relative;
   /* Memberikan ruang agar tombol tidak menjepit foto */
   padding: 0 20px; 
+  margin-bottom: 20px;
 }
 
 .profilChevBtn {

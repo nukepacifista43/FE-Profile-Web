@@ -1,10 +1,7 @@
-// src/pages/Publikasi/sections/PublikasiDokumenSection.jsx
 import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import styles from "../Publikasi.module.css";
-import { sectionStagger, cardIn } from "../ui/PublikasiMotion";
-import { IconExternal } from "../ui/PublikasiIcons";
 
 /**
  * Sibukka Pikkiran
@@ -13,6 +10,35 @@ import { IconExternal } from "../ui/PublikasiIcons";
  *
  * Playlist: https://www.youtube.com/playlist?list=PLNJU0lsyw5Yq1QOAoL3RM5kDYRCQ8IePo
  */
+
+// Motion presets (tidak butuh file helper eksternal)
+const sectionStagger = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
+  },
+};
+
+const cardIn = {
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
+// Simple icon (biar nggak tergantung file lain)
+function IconExternal() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z" fill="currentColor" />
+      <path
+        d="M5 5h6v2H7v10h10v-4h2v6H5V5z"
+        fill="currentColor"
+        opacity="0.85"
+      />
+    </svg>
+  );
+}
+
 const PLAYLIST_ID = "PLNJU0lsyw5Yq1QOAoL3RM5kDYRCQ8IePo";
 const FALLBACK_VIDEO_ID = "-HYcsNMFu1s";
 
@@ -83,7 +109,7 @@ async function fetchAllPlaylistItems({ apiKey, playlistId }) {
   return all;
 }
 
-export function PublikasiDokumenSection() {
+export function SibukkaPikkiran() {
   // pakai env Vite: VITE_YT_API_KEY
   // kalau CRA: ganti ke process.env.REACT_APP_YT_API_KEY
   const apiKey = useMemo(() => {
@@ -139,15 +165,23 @@ export function PublikasiDokumenSection() {
       viewport={{ once: true, amount: 0.15 }}
     >
       {/* Header */}
+
       <motion.div className={styles.PublikasiSibukkaHeader} variants={cardIn}>
+          {/* <div className={styles.decorationBoxes} aria-hidden="true">
+                  <span
+                    className={`${styles.decorationBox} ${styles.decorationBoxBlue} ${styles.animationDecoBox}`}
+                  />
+                  <span
+                    className={`${styles.decorationBox} ${styles.decorationBoxYellow} ${styles.animationDecoBox}`}
+                  />
+                  <span
+                    className={`${styles.decorationBox} ${styles.decorationBoxGray} ${styles.animationDecoBox}`}
+                  />
+          </div>
         <div className={styles.PublikasiSibukkaTitleWrap}>
           <div className={styles.PublikasiSibukkaEyebrow}>Segmen Video</div>
           <h2 className={styles.PublikasiSibukkaTitle}>Sibukka Pikkiran</h2>
-          <p className={styles.PublikasiSibukkaSubtitle}>
-            Kumpulan video dari playlist YouTube — tampil rapi, enak dipilih, dan
-            bisa diputar langsung tanpa keluar dari halaman.
-          </p>
-        </div>
+        </div> */}
 
         <a
           className={styles.PublikasiSibukkaOpenLink}
@@ -168,9 +202,6 @@ export function PublikasiDokumenSection() {
       {apiKey && error && (
         <motion.div className={styles.PublikasiSibukkaError} variants={cardIn}>
           Gagal memuat dari YouTube API: {error}
-          <div className={styles.PublikasiSibukkaHint}>
-            (Fallback embed tetap bisa dipakai walau tanpa API key)
-          </div>
         </motion.div>
       )}
 
@@ -222,25 +253,6 @@ export function PublikasiDokumenSection() {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
-          </div>
-
-          <div className={styles.PublikasiSibukkaFallbackNote}>
-            <div className={styles.PublikasiSibukkaFallbackTitle}>
-              Mode Embed Playlist (tanpa API key)
-            </div>
-            <div className={styles.PublikasiSibukkaFallbackText}>
-              Kalau kamu ingin semua video tampil sebagai grid card (seperti Netflix),
-              tambahkan API key YouTube Data API (lihat instruksi instalasi di bawah).
-            </div>
-
-            <a
-              className={styles.PublikasiSibukkaCta}
-              href={`https://www.youtube.com/watch?v=${FALLBACK_VIDEO_ID}&list=${PLAYLIST_ID}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Putar dari YouTube <IconExternal />
-            </a>
           </div>
         </motion.div>
       )}

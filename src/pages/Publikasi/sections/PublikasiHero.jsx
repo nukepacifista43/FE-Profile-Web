@@ -2,27 +2,25 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-import styles from "../Publikasi.module.css";
-import HeroWave from "../../../components/Reuseable/HeroWave/HeroWave";
+// PAKAI CSS KEGIATAN (kelasnya: hero, svgWrapper, heroInner, heroGlow, dll)
+import styles from "../../KegiatanDPR/KegiatanDPR.module.css"; 
+// ^ sesuaikan path kalau folder kamu beda.
+//   Kalau publikasi & kegiatan sejajar di /pages, biasanya:
+//   "../KegiatanDPR/KegiatanDPR.module.css"
 
-import { heroWrap, heroStagger, fadeUp } from "../ui/PublikasiMotion";
+import HeroWave from "../../../components/Reuseable/HeroWave/HeroWave";
 
 export function PublikasiHero() {
   return (
-    <motion.section
-      className={styles.PublikasiHero}
-      variants={heroWrap}
-      initial="hidden"
-      animate="show"
-    >
-      {/* Wave: samakan dengan Aspirasi */}
+    <header className={styles.hero}>
+      {/* Wave Background */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.85 }}
         transition={{ duration: 1.2 }}
       >
         <HeroWave
-          className={styles.PublikasiHeroWave}
+          className={styles.svgWrapper}
           height="600px"
           rotate={180}
           top={-79}
@@ -30,22 +28,29 @@ export function PublikasiHero() {
         />
       </motion.div>
 
-      <div className={styles.PublikasiHeroGlow} aria-hidden="true" />
+      {/* Content */}
+      <div className={styles.heroInner}>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className={styles.heroBadge}
+        >
+          PUBLIKASI • BUKU • TORSA POLITIK • VIDEO
+        </motion.div>
 
-      <motion.div
-        className={styles.PublikasiHeroInner}
-        variants={heroStagger}
-        initial="hidden"
-        animate="show"
-      >
-        <motion.span className={styles.PublikasiHeroBadge} variants={fadeUp}>
-          PUBLIKASI
-        </motion.span>
-
-        <motion.h1 className={styles.PublikasiHeroTitle} variants={fadeUp}>
+        <motion.h1
+          initial={{ opacity: 0, scale: 0.94, filter: "blur(10px)" }}
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className={styles.heroTitle}
+        >
           Publikasi <span>Resmi</span>
         </motion.h1>
-      </motion.div>
-    </motion.section>
+      </div>
+
+      {/* Glow */}
+      <div className={styles.heroGlow} aria-hidden="true" />
+    </header>
   );
 }

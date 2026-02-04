@@ -1447,3 +1447,543 @@
   opacity: 1;
   animation: luxShine 1.2s ease;
 }
+/* ===========================
+   UPDATE TERBARU (HOME)
+   =========================== */
+.UpdateSection{
+  position: relative;
+  padding: clamp(34px, 4vw, 64px) clamp(16px, 3vw, 28px);
+  background: linear-gradient(180deg, #f9f7f5 0%, #eef5ff 55%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.UpdateInner{
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.UpdateHeader{
+  width:100%;
+  /* margin:0 auto clamp(26px, 4vw, 60px) auto; */
+  padding:  20px;
+  position:relative;
+  z-index:2;
+}
+
+.UpdateTitle{
+  font-family: var(--font-heading);
+  color: var(--primary-blue);
+  font-weight: 800;
+  font-size: clamp(34px, 3.2vw, 54px);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.UpdateSubtitle{
+  margin-top: 10px;
+  max-width: 820px;
+  color: rgba(0,0,0,.70);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.UpdateGrid{
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+}
+
+.UpdateCard{
+  border-radius: 22px;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(0,50,134,0.12);
+  box-shadow: 0 14px 34px rgba(0,0,0,.08);
+  backdrop-filter: blur(10px);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.UpdateCard::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: radial-gradient(circle at 20% 10%, rgba(255,183,3,.22), transparent 45%),
+              radial-gradient(circle at 80% 20%, rgba(0,50,134,.18), transparent 50%);
+  pointer-events:none;
+  opacity:.75;
+}
+
+.UpdateCardTop{
+  position: relative;
+  z-index: 1;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.UpdateBadge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(0,50,134,.10);
+  color: var(--primary-blue);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+
+.UpdateBadgeAlt{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255,183,3,.18);
+  color: #7a5200;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+
+.UpdateCardTitle{
+  position: relative;
+  z-index: 1;
+  margin: 10px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: #0b1b3a;
+  font-size: 20px;
+}
+
+.UpdateActionLink{
+  position: relative;
+  z-index: 1;
+  text-decoration:none;
+  color: var(--primary-blue);
+  font-weight: 800;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,50,134,.18);
+  background: rgba(255,255,255,.55);
+  transition: transform .2s ease, box-shadow .2s ease;
+  white-space: nowrap;
+}
+.UpdateActionLink:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.10);
+}
+
+.UpdateList{
+  position: relative;
+  z-index: 1;
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.UpdateRow{
+  display:flex;
+  gap: 12px;
+  padding: 10px 10px;
+  border-radius: 14px;
+  background: rgba(0,0,0,.03);
+  border: 1px solid rgba(0,0,0,.06);
+}
+
+.UpdateRowDate{
+  min-width: 96px;
+  font-weight: 900;
+  color: rgba(0,0,0,.55);
+  font-size: 12px;
+  padding-top: 2px;
+}
+
+.UpdateRowMain{
+  min-width: 0;
+}
+
+.UpdateRowTitle{
+  font-weight: 900;
+  color: #0b1b3a;
+  line-height: 1.35;
+}
+
+.UpdateRowSub{
+  margin-top: 4px;
+  color: rgba(0,0,0,.65);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.UpdateMiniGrid{
+  position: relative;
+  z-index: 1;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.UpdateMini{
+  text-decoration:none;
+  border-radius: 16px;
+  padding: 12px 12px;
+  background: rgba(255,255,255,.70);
+  border: 1px solid rgba(0,50,134,0.10);
+  box-shadow: 0 10px 22px rgba(0,0,0,.06);
+  transition: transform .22s ease, box-shadow .22s ease;
+  display:block;
+}
+.UpdateMini:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.12);
+}
+
+.UpdateMiniTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.UpdateMiniLabel{
+  font-weight: 1000;
+  font-size: 12px;
+  color: #7a5200;
+  background: rgba(255,183,3,.18);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.UpdateMiniDate{
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(0,0,0,.55);
+}
+
+.UpdateMiniTitle{
+  font-weight: 1000;
+  color: #0b1b3a;
+  line-height: 1.35;
+}
+
+.UpdateMiniSub{
+  margin-top: 6px;
+  color: rgba(0,0,0,.65);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.UpdateHint{
+  position: relative;
+  z-index: 1;
+  margin-top: 12px;
+  color: rgba(0,0,0,.55);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .UpdateGrid{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px){
+  .UpdateRow{
+    flex-direction: column;
+    gap: 6px;
+  }
+  .UpdateRowDate{
+    min-width: 0;
+  }
+  .UpdateMiniGrid{
+    grid-template-columns: 1fr;
+  }
+}
+/* ===============================
+   HERO UPDATE – PREMIUM GLASS
+   =============================== */
+.HomeHeroUpdateFloat{
+  position:absolute;
+  top: 18px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index: 90;
+  width:min(980px, 92%);
+  pointer-events:none;
+}
+.HomeHeroUpdateFloat > *{ pointer-events:auto; }
+
+.UpdateHeroFloatWrap{
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+
+/* Card */
+.UpdateHeroFloatCard{
+  width: 100%;
+  max-width: 860px;
+  display:flex;
+  gap:16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+
+  /* glass biru “mahal” */
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.52) 0%,
+    rgba(232,244,255,0.78) 100%
+  );
+  border: 1px solid rgba(80,120,177,0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  /* depth */
+  box-shadow:
+    0 30px 60px rgba(0, 32, 84, 0.20),
+    inset 0 1px 0 rgba(255,255,255,0.60);
+
+  text-decoration:none;
+  color:inherit;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.UpdateHeroFloatCard:hover{
+  transform: translateY(-4px);
+  box-shadow:
+    0 40px 80px rgba(0, 32, 84, 0.26),
+    inset 0 1px 0 rgba(255,255,255,0.70);
+}
+
+.UpdateHeroFloatLeft{
+  width: 165px;
+  min-width: 165px;
+  height: 96px;
+  border-radius: 14px;
+  overflow:hidden;
+  position:relative;
+  background: rgba(10,30,60,0.06);
+}
+.UpdateHeroFloatImg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter: saturate(1.05) contrast(1.02);
+}
+.UpdateHeroFloatLeft::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.20), rgba(0,0,0,0.14));
+  pointer-events:none;
+}
+
+.UpdateHeroFloatRight{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.UpdateHeroFloatTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 6px;
+}
+.UpdateHeroFloatLabel{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#2f5e9d;
+}
+.UpdateHeroFloatDate{
+  font-size:12px;
+  color: rgba(20,33,55,0.58);
+  white-space:nowrap;
+}
+
+.UpdateHeroFloatTitle{
+  font-size:16px;
+  font-weight:750;
+  color:#1e2f4f;
+  line-height:1.25;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.UpdateHeroFloatSub{
+  margin-top:4px;
+  font-size:13px;
+  color: rgba(30,47,79,0.76);
+  line-height:1.35;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+}
+
+/* bottom controls */
+.UpdateHeroFloatBottom{
+  margin-top: 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.UpdateHeroFloatHint{
+  font-size:12px;
+  color: rgba(20,33,55,0.55);
+}
+
+.UpdateHeroFloatControls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.UpdateHeroBtn{
+  width:30px;
+  height:30px;
+  border-radius: 10px;
+  border:1px solid rgba(80,120,177,0.22);
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(10px);
+  cursor:pointer;
+  font-size:18px;
+  line-height:1;
+  color:#1e2f4f;
+}
+.UpdateHeroBtn:hover{
+  background: rgba(255,255,255,0.62);
+}
+
+.UpdateHeroDots{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.UpdateHeroDot{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  border:1px solid rgba(80,120,177,0.35);
+  background: rgba(255,255,255,0.35);
+  cursor:pointer;
+}
+.UpdateHeroDotActive{
+  width:18px;
+  background: rgba(80,120,177,0.75);
+  border-color: rgba(80,120,177,0.75);
+}
+
+/* responsive */
+@media (max-width: 820px){
+  .HomeHeroUpdateFloat{
+    top: 14px;
+    width: min(760px, 94%);
+  }
+}
+/* ============================
+   MOBILE: Update jadi strip (tanpa gambar)
+   ============================ */
+@media (max-width: 640px){
+  .HomeHeroUpdateFloat{
+    top: 10px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 18px) !important;
+    max-height: none !important;
+    z-index: 7 !important;
+  }
+
+  .UpdateHeroFloatCard{
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+
+    /* strip premium glass */
+    background: rgba(255,255,255,0.50) !important;
+    backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(255,255,255,0.28) !important;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.16) !important;
+
+    overflow: hidden !important;
+  }
+
+  /* HILANGKAN GAMBAR di mobile */
+  .UpdateHeroFloatLeft{
+    display: none !important;
+  }
+
+  /* Rapihin teks */
+  .UpdateHeroFloatTop{
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .UpdateHeroFloatTitle{
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+  }
+
+  .UpdateHeroFloatSub{
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    opacity: .90 !important;
+
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+  }
+
+  .UpdateHeroFloatMeta{
+    font-size: 11px !important;
+    opacity: .75 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Pager / nav kecil & rapi */
+  .UpdateHeroFloatBottom{
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-top: 2px !important;
+  }
+
+  .UpdateHeroBtn{
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+
+@media (max-width: 420px){
+  /* super small: lebih rapat + gambar sedikit lebih pendek */
+  .HomeHeroUpdateFloat{ top: 58px; }
+  .UpdateHeroFloatLeft{ height: 132px; }
+  .UpdateHeroFloatSub{ -webkit-line-clamp: 2; }
+  .UpdateHeroBtn{ width:28px; height:28px; }
+}

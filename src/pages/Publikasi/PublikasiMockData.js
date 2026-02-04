@@ -129,72 +129,75 @@ const uid = (s) =>
   ];
 
   // Torsa Politik
+  // NOTE: ini mock untuk Torso Politik (artikel/opini saja). Video Torso Politik ditangani oleh PublikasiTorsoVideoSection.jsx
   const artikel = [
-  {
-    id: "tp-1",
-    type: "social",
-    platform: "Instagram",
-    judul: "Torsa Politik: Kepastian Hukum di Era Digital",
-    ringkas:
-      "Kepastian hukum harus bergerak secepat perubahan digital—tanpa mengorbankan perlindungan warga dan keadilan.",
-    tanggal: "15 Jan 2026",
-    sumber: "Opini",
-    topik: ["hukum", "digital", "perlindungan warga"],
-    url: "#",
-  },
-  {
-    id: "tp-2",
-    type: "video",
-    platform: "YouTube",
-    judul: "Cuplikan: Reformasi Prosedur Komisi III",
-    ringkas:
-      "Sorotan singkat tentang kebutuhan reformasi prosedur agar pengawasan dan legislasi lebih akuntabel.",
-    tanggal: "06 Jan 2026",
-    sumber: "Video",
-    duration: "02:18",
-    thumbnail: "/images/torsa-video-1.jpg",
-    topik: ["komisi III", "reformasi", "akuntabilitas"],
-    url: "#",
-  },
-  {
-    id: "tp-3",
-    type: "artikel",
-    platform: "Media Online",
-    judul: "Transparansi Anggaran & Kepercayaan Publik",
-    ringkas:
-      "Mengapa transparansi anggaran menjadi prasyarat utama untuk memperkuat trust masyarakat dan memperbaiki layanan publik.",
-    tanggal: "22 Des 2025",
-    sumber: "Artikel",
-    topik: ["anggaran", "transparansi", "trust"],
-    url: "#",
-  },
-  {
-    id: "tp-4",
-    type: "social",
-    platform: "X",
-    judul: "Catatan Singkat: Penegakan Hukum yang Tegas & Berkeadilan",
-    ringkas:
-      "Tegas itu penting, tapi berkeadilan jauh lebih penting—karena hukum harus terasa melindungi, bukan menakutkan.",
-    tanggal: "28 Des 2025",
-    sumber: "Opini",
-    topik: ["penegakan hukum", "keadilan"],
-    url: "#",
-  },
-  {
-    id: "tp-5",
-    type: "video",
-    platform: "Instagram Reels",
-    judul: "Cuplikan: Bahaya Narkoba & Perlindungan Generasi Muda",
-    ringkas:
-      "Pesan ringkas tentang pencegahan, penindakan, dan pemulihan—agar generasi muda tetap terlindungi.",
-    tanggal: "10 Jan 2026",
-    sumber: "Video",
-    duration: "00:48",
-    thumbnail: "/images/torsa-video-2.jpg",
-    topik: ["narkoba", "generasi muda", "pencegahan"],
-    url: "#",
-  },
-];
+    {
+      id: "tp-1",
+      type: "artikel",
+      platform: "Opini",
+      judul: "Kepastian Hukum di Era Digital",
+      ringkas:
+        "Kepastian hukum harus bergerak secepat perubahan digital—tanpa mengorbankan perlindungan warga dan keadilan.",
+      tanggal: "15 Jan 2026",
+      sumber: "Torso Politik",
+      topik: ["hukum", "digital", "perlindungan warga"],
+      cover: "/images/torsa-cover-1.jpg",
+      author: "Hinca Panjaitan",
+      read_time: "5 menit",
+      content: [
+        "Perubahan digital mengubah cara masyarakat bekerja, bertransaksi, dan berinteraksi. Di saat yang sama, hukum tidak boleh tertinggal—karena ketika hukum tertinggal, ruang abu-abu akan diisi oleh praktik yang merugikan warga.",
+        "Kepastian hukum bukan berarti kaku. Justru kepastian hukum yang baik memberi arah yang jelas: apa yang boleh, apa yang tidak, bagaimana mekanisme pengawasan, dan bagaimana perlindungan hak-hak warga negara dijalankan.",
+        "Dalam era data, isu seperti perlindungan data pribadi, keamanan siber, dan tanggung jawab platform menjadi sangat krusial. Regulasi harus berpihak pada kepentingan publik—dengan sanksi yang tegas, namun tetap mengedepankan asas keadilan dan due process.",
+        "Kita perlu memperkuat koordinasi antar lembaga, memperjelas standar pembuktian digital, dan memastikan aparat memiliki kapasitas teknologi yang memadai. Jika tidak, penegakan hukum akan selalu tertinggal satu langkah di belakang pelaku kejahatan.",
+        "Pada akhirnya, yang kita kejar adalah satu hal: hukum yang hadir melindungi, bukan membuat takut; hukum yang memberi kepastian, bukan membuka celah; hukum yang adaptif, tanpa kehilangan nurani."
+      ],
+      url: "#",
+    },
+    {
+      id: "tp-2",
+      type: "artikel",
+      platform: "Media Online",
+      judul: "Transparansi Anggaran & Kepercayaan Publik",
+      ringkas:
+        "Mengapa transparansi anggaran menjadi prasyarat utama untuk memperkuat trust masyarakat dan memperbaiki layanan publik.",
+      tanggal: "22 Des 2025",
+      sumber: "Torso Politik",
+      topik: ["anggaran", "transparansi", "trust"],
+      cover: "/images/torsa-cover-2.jpg",
+      author: "Hinca Panjaitan",
+      read_time: "6 menit",
+      content: [
+        "Transparansi anggaran adalah fondasi kepercayaan. Ketika masyarakat bisa mengakses informasi yang jelas tentang perencanaan dan belanja publik, maka ruang spekulasi dan kecurigaan akan berkurang.",
+        "Keterbukaan bukan sekadar mempublikasikan angka. Transparansi berarti informasi mudah dipahami: prioritas belanja, indikator kinerja, hingga dampaknya bagi warga. Tanpa itu, publik hanya melihat tabel yang sulit diurai.",
+        "Kita perlu membangun mekanisme akuntabilitas yang tegas: audit yang kuat, pengawasan yang efektif, dan sanksi yang konsisten terhadap penyimpangan. Kepercayaan publik tumbuh bukan dari janji, tapi dari pembuktian.",
+        "Dalam konteks pelayanan publik, transparansi juga mempercepat perbaikan. Data yang terbuka mendorong kolaborasi antara pemerintah, DPR, akademisi, dan masyarakat sipil untuk mengevaluasi kebijakan secara objektif.",
+        "Jika transparansi dijadikan budaya, maka kita bukan hanya mencegah kebocoran anggaran—kita sedang membangun tata kelola yang beradab dan berpihak pada rakyat."
+      ],
+      url: "#",
+    },
+    {
+      id: "tp-3",
+      type: "artikel",
+      platform: "Catatan",
+      judul: "Penegakan Hukum yang Tegas & Berkeadilan",
+      ringkas:
+        "Tegas itu penting, tapi berkeadilan jauh lebih penting—karena hukum harus terasa melindungi, bukan menakutkan.",
+      tanggal: "28 Des 2025",
+      sumber: "Torso Politik",
+      topik: ["penegakan hukum", "keadilan", "perlindungan"],
+      cover: "/images/torsa-cover-3.jpg",
+      author: "Hinca Panjaitan",
+      read_time: "4 menit",
+      content: [
+        "Penegakan hukum tidak boleh berhenti pada angka penindakan. Ukuran keberhasilan yang lebih penting adalah rasa keadilan yang dirasakan masyarakat.",
+        "Tegas berarti berani menindak tanpa pandang bulu. Namun, ketegasan yang tidak disertai prosedur yang benar akan melahirkan ketidakpercayaan. Karena itu, due process adalah penjaga marwah penegakan hukum.",
+        "Keadilan juga berarti melindungi kelompok rentan. Dalam banyak kasus, mereka yang lemah justru paling mudah menjadi korban kriminalisasi atau penyalahgunaan wewenang.",
+        "Reformasi kelembagaan harus fokus pada integritas, transparansi, dan kualitas layanan. Aparat yang profesional dan berintegritas adalah syarat dasar, bukan bonus.",
+        "Hukum yang baik adalah hukum yang menghadirkan rasa aman. Ketika masyarakat merasa dilindungi, di situlah penegakan hukum benar-benar bekerja."
+      ],
+      url: "#",
+    },
+  ];
 
 
   const dokumen = [

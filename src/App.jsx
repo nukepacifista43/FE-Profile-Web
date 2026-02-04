@@ -4,7 +4,7 @@ import "swiper/css/effect-coverflow";
 import { Routes, Route } from 'react-router-dom'; 
 import Layout from './components/Layout';
 import Home from './pages/Home/Home';
-import Profil from './pages/Profil/Profil'
+import Profil from './pages/Profil/Profil';
 import Aspirasi from './pages/Aspirasi/Aspirasi';
 import KegiatanDPR from './pages/KegiatanDPR/KegiatanDPR';
 import Publikasi from './pages/Publikasi/Publikasi';

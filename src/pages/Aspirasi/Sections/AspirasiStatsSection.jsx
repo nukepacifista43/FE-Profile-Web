@@ -88,7 +88,10 @@ export default function AspirasiStatsSection() {
               <div className={styles.AspirasiStatNumber}>
                 <Counter value="10" />
               </div>
-              <div className={styles.AspirasiStatSubtitle}>Lokasi</div>
+              <div className={styles.AspirasiStatSubtitle}>
+                <h2>Lokasi</h2>
+                <p>Lihat selengkapnya</p>
+              </div>
             </motion.div>
           </Link>
 
@@ -108,7 +111,11 @@ export default function AspirasiStatsSection() {
               <div className={styles.AspirasiStatNumber}>
                 <Counter value="7" />
               </div>
-              <div className={styles.AspirasiStatSubtitle}>Instansi</div>
+              <div className={styles.AspirasiStatSubtitle}>
+                <h2>Instansi</h2>
+                <p>Lihat selengkapnya</p>
+              </div>
+
             </motion.div>
           </Link>
         </div>

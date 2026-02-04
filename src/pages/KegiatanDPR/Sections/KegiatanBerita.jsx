@@ -48,7 +48,7 @@ export default function KegiatanBerita({
           <span className={styles.flagGray} />
         </div>
         <div className={styles.sectionHeadText}>
-          <h2 className={styles.sectionTitleAlt}>Berita &amp; Update</h2>
+          <h2 className={styles.sectionTitleAlt}>Berita</h2>
           <div className={styles.sectionHint}>Klik kartu untuk melihat detail berita.</div>
         </div>
       </motion.div>

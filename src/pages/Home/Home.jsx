@@ -6,7 +6,7 @@ import QuickServices from "./Sections/QuickServices";
 import HomeBookSection from "./Sections/HomeBookSection";
 import AspirasiSection from "./Sections/AspirasiSection";
 import NewsSection from "./Sections/NewsSection";
-import UpdateHomeSection from "./Sections/UpdateHomeSection";
+
 
 
 
@@ -105,7 +105,6 @@ export default function Home() {
 
       <QuickServices sectionRefs={sectionRefs} isVisible={isVisible} services={services} />
 
-      {/* <UpdateHomeSection sectionRefs={sectionRefs} isVisible={isVisible} /> */}
 
       <HomeBookSection
         sectionRefs={sectionRefs}

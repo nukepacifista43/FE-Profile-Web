@@ -9,7 +9,7 @@ export default function AspirasiSection({ sectionRefs, isVisible }) {
       id="aspiration"
       ref={(el) => (sectionRefs.current.aspiration = el)}
       className={[
-        styles.sectionAspiration, // Hapus styles.section dan styles.sectionContainer
+        styles.sectionAspiration, 
         isVisible.aspiration ? styles.sectionVisible : "",
       ].join(" ")}
     >
@@ -31,17 +31,6 @@ export default function AspirasiSection({ sectionRefs, isVisible }) {
             Selengkapnya →
           </Link>
         </div>
-
-        <form className={styles.aspirationForm}>
-          <input className={styles.formInput} type="text" placeholder="Ketikan Nama Anda" />
-          <input className={styles.formInput} type="email" placeholder="Ketikan Email Anda" />
-          <input className={styles.formInput} type="text" placeholder="Ketikan Asal Kota Anda" />
-          <input className={styles.formInput} type="text" placeholder="Judul Aspirasi" />
-          <textarea className={styles.formTextarea} placeholder="Sampaikan Aspirasi anda" />
-          <button type="button" className={`${styles.button} ${styles.buttonSubmit}`}>
-            Kirim Aspirasi
-          </button>
-        </form>
       </div>
     </section>
   );

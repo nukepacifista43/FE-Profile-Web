@@ -4,7 +4,7 @@ import HeroHome from "./Sections/HeroHome";
 import AboutHome from "./Sections/AboutHome";
 import QuickServices from "./Sections/QuickServices";
 import HomeBookSection from "./Sections/HomeBookSection";
-// import AspirasiSection from "./Sections/AspirasiSection";
+import AspirasiSection from "./Sections/AspirasiSection";
 import NewsSection from "./Sections/NewsSection";
 import UpdateHomeSection from "./Sections/UpdateHomeSection";
 
@@ -115,7 +115,7 @@ export default function Home() {
         setIsCarouselPaused={setIsCarouselPaused}
       />
 
-      {/* <AspirasiSection sectionRefs={sectionRefs} isVisible={isVisible} /> */}
+      <AspirasiSection sectionRefs={sectionRefs} isVisible={isVisible} />
 
       <NewsSection
         sectionRefs={sectionRefs}

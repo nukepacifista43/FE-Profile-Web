@@ -23,7 +23,7 @@ export function PublikasiHero() {
           className={styles.svgWrapper}
           height="600px"
           rotate={180}
-          top={-79}
+          top={-95}
           opacity={0.85}
         />
       </motion.div>

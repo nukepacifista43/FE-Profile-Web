@@ -16,7 +16,7 @@ export default function AspirasiHeroSection() {
           className={styles.AspirasiHeroWave}
           height="600px"
           rotate={180}
-          top={-79}
+          top={-85}
           opacity={0.85}
         />
       </motion.div>

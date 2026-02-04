@@ -19,7 +19,7 @@ const toDateText = (v) => {
 export default function UpdateHomeSection({ sectionRefs, isVisible, variant = "page" }) {
   const [loading, setLoading] = useState(true);
 
-  // fallback aman kalau dipanggil dari hero
+
   const safeRefs = sectionRefs || { current: {} };
   const safeVisible = isVisible || {};
 
@@ -30,8 +30,7 @@ export default function UpdateHomeSection({ sectionRefs, isVisible, variant = "p
     torsaVideo: [],
     sibukkaVideo: [],
   });
-
-  // ✅ MOCK (lebih dari 1, biar hero bisa rotate)
+/*Mock*/
   const mock = useMemo(
     () => ({
       agenda: [
@@ -114,7 +113,7 @@ export default function UpdateHomeSection({ sectionRefs, isVisible, variant = "p
     []
   );
 
-  // ✅ Fetch tetap ada (kalau endpoint belum ada, dia fallback ke mock)
+  // kalau endpoint belum ada, dia fallback ke mock
   useEffect(() => {
     let mounted = true;
 
@@ -165,7 +164,7 @@ export default function UpdateHomeSection({ sectionRefs, isVisible, variant = "p
   }, [mock]);
 
   // ======================================================
-  // HERO: gabungkan semua kategori jadi list carousel
+  // HERO
   // ======================================================
   const heroItems = useMemo(() => {
     const make = (category, label, to, image, items) =>
@@ -282,7 +281,7 @@ export default function UpdateHomeSection({ sectionRefs, isVisible, variant = "p
   }
 
   // ======================================================
-  // PAGE SECTION: tetap layout kamu, tapi link typo dibenerin
+  // PAGE SECTION
   // ======================================================
   const top = (arr) => (Array.isArray(arr) && arr.length ? arr[0] : null);
   const agendaTop = top(data.agenda);

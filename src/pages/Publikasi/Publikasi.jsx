@@ -23,7 +23,7 @@ export default function Publikasi() {
   const [PublikasiQuery, setPublikasiQuery] = useState("");
 
   // Tab VIDEO (setelah Torso Politik)
-  const [PublikasiVideoTab, setPublikasiVideoTab] = useState("torso"); // "torso" | "sibukka"
+  const [PublikasiVideoTab, setPublikasiVideoTab] = useState("torsa"); // "torso" | "sibukka"
 
   // ✅ Auto set tab & scroll berdasarkan hash dari Home:
   // /publikasi#torsa-politik
@@ -32,7 +32,7 @@ export default function Publikasi() {
   useEffect(() => {
     const hash = (location.hash || "").replace("#", "");
 
-    if (hash === "video-torso") setPublikasiVideoTab("torso");
+    if (hash === "video-torsa") setPublikasiVideoTab("torsa");
     if (hash === "sibukka") setPublikasiVideoTab("sibukka");
 
     if (hash) {
@@ -101,13 +101,13 @@ export default function Publikasi() {
                 <button
                   type="button"
                   className={`${styles.PublikasiAfterBookTabBtn} ${
-                    PublikasiVideoTab === "torso" ? styles.PublikasiAfterBookTabActive : ""
+                    PublikasiVideoTab === "torsa" ? styles.PublikasiAfterBookTabActive : ""
                   }`}
-                  onClick={() => setPublikasiVideoTab("torso")}
+                  onClick={() => setPublikasiVideoTab("torsa")}
                   role="tab"
-                  aria-selected={PublikasiVideoTab === "torso"}
+                  aria-selected={PublikasiVideoTab === "torsa"}
                 >
-                  Video Torso Politik
+                  Video Torsa Politik
                 </button>
 
                 <button
@@ -125,8 +125,8 @@ export default function Publikasi() {
             </div>
 
             {/* ✅ target: /publikasi#video-torso */}
-            <div id="video-torso" style={{ scrollMarginTop: 110 }}>
-              {PublikasiVideoTab === "torso" && <PublikasiTorsoVideoSection />}
+            <div id="video-torsa" style={{ scrollMarginTop: 110 }}>
+              {PublikasiVideoTab === "torsa" && <PublikasiTorsoVideoSection />}
             </div>
 
             {/* ✅ target: /publikasi#sibukka */}

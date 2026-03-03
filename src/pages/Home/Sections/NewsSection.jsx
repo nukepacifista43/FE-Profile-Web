@@ -42,7 +42,7 @@ export default function NewsSection({ sectionRefs, isVisible, newsTabs, activeTa
         to: "/publikasi#torsa-politik",
       },
 
-      // VIDEO TORSO
+      // VIDEO TORSA
       {
         id: "vt-1",
         type: "Video Torsa",
